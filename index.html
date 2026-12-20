@@ -345,6 +345,87 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
    當天完成練習的不同單字累計：5 個 → 10 分鐘、10 個 → 20 分鐘、15 個 → 30 分鐘（最高 30 分鐘）。
    同一個字同一天重複練不重複計；每日依日期重置。 */
 function tvEarned(count){return Math.min(30,Math.floor(count/5)*10);}
+
+/* ---------- LINE 通知媽媽：電視時間新門檻達成時即時推播 ----------
+   celebratedTier 提升時呼叫；同日同 tier 前端先防重送（localStorage 記已通知），
+   後端 Edge Function 也會防重複。失敗不阻擋練習、不彈窗：
+   未送出的先留在 localStorage，下次開頁或下次練習時再背景重試。 */
+var LINE_NOTIFY_URL="https://lubrgrcsqswfaqcefjdf.supabase.co/functions/v1/line-notify";
+var LINE_NOTIFIED_KEY="rou-rou-vocab-line-notified-v1";
+var LINE_PENDING_KEY="rou-rou-vocab-line-pending-v1";
+var lineNotifyInFlight={},lineNotifyLastAttempt={};
+function taipeiDateStr(){
+  try{
+    var parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei",
+      year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+    var v={};parts.forEach(function(p){v[p.type]=p.value;});
+    if(v.year&&v.month&&v.day)return v.year+"-"+v.month+"-"+v.day;
+  }catch(e){}
+  return todayStr();
+}
+function lineNotifyRead(key){
+  try{var o=JSON.parse(localStorage.getItem(key));return (o&&typeof o==="object")?o:{};}
+  catch(e){return {};}
+}
+function lineNotifyWrite(key,obj){
+  try{localStorage.setItem(key,JSON.stringify(obj));}catch(e){}
+}
+function lineNotifyYesterday(today){
+  var d=new Date(today+"T00:00:00Z");d.setUTCDate(d.getUTCDate()-1);
+  return d.toISOString().slice(0,10);
+}
+function queueLineTvNotify(tierMinutes,wordsToday){
+  if([10,20,30].indexOf(tierMinutes)<0)return;
+  var date=taipeiDateStr(),id=date+":"+tierMinutes;
+  var notified=lineNotifyRead(LINE_NOTIFIED_KEY);
+  if(notified[id])return;
+  var pending=lineNotifyRead(LINE_PENDING_KEY);
+  if(!pending[id])pending[id]={tierMinutes:tierMinutes,wordsToday:wordsToday,date:date};
+  lineNotifyWrite(LINE_PENDING_KEY,pending);
+  flushLineTvNotifications();
+}
+function flushLineTvNotifications(){
+  var pending=lineNotifyRead(LINE_PENDING_KEY);
+  var ids=Object.keys(pending);
+  if(!ids.length)return;
+  var today=taipeiDateStr(),yesterday=lineNotifyYesterday(today),changed=false;
+  ids.forEach(function(id){
+    var item=pending[id];
+    /* 後端只接受今天／昨天的通知，太舊的直接放棄，避免無限重試 */
+    if(!item||!item.date||item.date<yesterday){delete pending[id];changed=true;}
+  });
+  if(changed)lineNotifyWrite(LINE_PENDING_KEY,pending);
+  var cfg=window.VOCAB_SYNC_CONFIG||{};
+  var code="";
+  try{code=localStorage.getItem("rou-rou-vocab-sync-code")||"";}catch(e){}
+  if(!code||!cfg.supabaseAnonKey)return; /* 還沒輸入同步碼先留著，之後再送 */
+  Object.keys(pending).forEach(function(id){
+    var item=pending[id];
+    if(lineNotifyInFlight[id])return;
+    if(Date.now()-(lineNotifyLastAttempt[id]||0)<60000)return;
+    lineNotifyInFlight[id]=true;
+    lineNotifyLastAttempt[id]=Date.now();
+    fetch(LINE_NOTIFY_URL,{
+      method:"POST",
+      headers:{"apikey":cfg.supabaseAnonKey,"Content-Type":"application/json"},
+      body:JSON.stringify({code:code,tierMinutes:item.tierMinutes,
+        wordsToday:item.wordsToday,date:item.date})
+    }).then(function(r){
+      if(!r.ok)throw new Error("line-notify "+r.status);
+      var notified=lineNotifyRead(LINE_NOTIFIED_KEY);
+      notified[id]=true;
+      Object.keys(notified).forEach(function(k){
+        if(k.slice(0,10)<yesterday)delete notified[k];
+      });
+      lineNotifyWrite(LINE_NOTIFIED_KEY,notified);
+      var p=lineNotifyRead(LINE_PENDING_KEY);delete p[id];
+      lineNotifyWrite(LINE_PENDING_KEY,p);
+    }).catch(function(){
+      /* 靜默失敗：留在 pending，下次開頁／練習再重試，不打擾柔柔 */
+    }).then(function(){delete lineNotifyInFlight[id];});
+  });
+}
+window.addEventListener("load",flushLineTvNotifications);
 function ensureTv(){
   var t=todayStr();
   if(!store.tv||store.tv.date!==t){
@@ -755,9 +836,12 @@ function commitResult(r,correct){
     if(newEarned>(tv.celebratedTier||0)){
       tv.celebratedTier=newEarned;
       S.tvCelebration=newEarned;
+      /* 新門檻達成：即時 LINE 通知媽媽（背景送，失敗不擋練習） */
+      queueLineTvNotify(newEarned,tv.words.length);
     }
   }
   save();
+  flushLineTvNotifications(); /* 順便重試之前沒送出的通知 */
 }
 function answerQuiz(q,correct,fbEl,correctText){
   q.tries++;
