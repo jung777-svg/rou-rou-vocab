@@ -90,6 +90,9 @@
   input[type=text]{width:100%;min-height:60px;border:3px solid var(--line);border-radius:16px;padding:12px 16px;
     font-size:22px;font-family:inherit;background:var(--card);color:var(--ink);text-align:center}
   input[type=text]:focus{outline:none;border-color:var(--teal)}
+  textarea{width:100%;min-height:120px;border:3px solid var(--line);border-radius:16px;padding:12px 16px;
+    font-size:14px;font-family:ui-monospace,monospace;background:var(--card);color:var(--ink);resize:vertical}
+  textarea:focus{outline:none;border-color:var(--teal)}
   .prompt{text-align:center;font-size:19px;font-weight:700;color:var(--muted);margin:0}
   .speakbtn{width:92px;height:92px;border-radius:50%;border:none;background:var(--teal);color:#fff;
     font-size:40px;cursor:pointer;display:block;margin:14px auto;box-shadow:0 6px 0 rgba(0,0,0,.18)}
@@ -965,6 +968,96 @@ function renderWords(){
   });
 }
 
+/* ---------- 匯入舊版進度 ----------
+   家長從舊 Muse 公開版匯出的進度代碼：JSON 的 base64（或直接貼 JSON）。
+   內容就是舊版 store：{progress:{單字:{level,introduced,due,correct,wrong,practices}},
+   custom:[],streak:{},extraNew:{},tv:{},stats:{totalPractice}}，
+   也容忍外層包一層 {store:{...}} / {data:{...}}，以及代碼前面帶前綴（如 ROUROU1:xxxx）。
+   合併不倒退：已學字取聯集、熟練度與次數取較大、introduced 取較早、due 取較晚，
+   電視時間同日取聯集，累積次數取較大；不會清掉這支手機現有的進度。
+   合併後呼叫 save()，sync.js 包過的 save 會自動觸發同步上傳。 */
+// IMPORT-BEGIN
+function parseImportCode(text){
+  var s=String(text||"").trim();
+  if(!s)throw new Error("empty");
+  s=s.replace(/^```[a-z]*\s*/i,"").replace(/\s*```$/,"").trim();
+  if((s[0]==='"'&&s[s.length-1]==='"')||(s[0]==="'"&&s[s.length-1]==="'"))s=s.slice(1,-1).trim();
+  var obj=null;
+  if(s[0]==="{"){obj=JSON.parse(s);}
+  else{
+    var b64=s.replace(/\s+/g,"");
+    var colon=b64.indexOf(":");
+    if(colon>0&&colon<32&&!/^[A-Za-z0-9+/=_-]+$/.test(b64.slice(0,colon+1)))b64=b64.slice(colon+1);
+    else if(colon>0&&colon<32)b64=b64.slice(colon+1);
+    b64=b64.replace(/-/g,"+").replace(/_/g,"/");
+    while(b64.length%4)b64+="=";
+    var bin=atob(b64),bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    obj=JSON.parse(new TextDecoder("utf-8").decode(bytes));
+  }
+  if(obj&&typeof obj==="object"){
+    if(obj.store&&typeof obj.store==="object")obj=obj.store;
+    else if(obj.data&&typeof obj.data==="object"&&(obj.data.progress||obj.data.tv))obj=obj.data;
+  }
+  if(!obj||typeof obj!=="object"||(!obj.progress&&!obj.tv&&!obj.stats&&!obj.custom))
+    throw new Error("not-progress");
+  return obj;
+}
+function mergeImportedStore(imp){
+  function learnedCount(p){return Object.keys(p||{}).filter(function(k){return p[k]&&p[k].introduced;}).length;}
+  var before=learnedCount(store.progress);
+  if(!store.progress)store.progress={};
+  Object.keys(imp.progress||{}).forEach(function(raw){
+    var k=String(raw).toLowerCase(),y=imp.progress[raw];
+    if(!y||typeof y!=="object")return;
+    var x=store.progress[k];
+    if(!x){store.progress[k]=JSON.parse(JSON.stringify(y));return;}
+    var xp=typeof x.practices==="number"?x.practices:((x.correct||0)+(x.wrong||0));
+    var yp=typeof y.practices==="number"?y.practices:((y.correct||0)+(y.wrong||0));
+    x.level=Math.max(x.level||0,y.level||0)||1;
+    x.correct=Math.max(x.correct||0,y.correct||0);
+    x.wrong=Math.max(x.wrong||0,y.wrong||0);
+    x.practices=Math.max(xp,yp);
+    var xi=x.introduced||"",yi=y.introduced||"";
+    x.introduced=xi&&yi?(xi<yi?xi:yi):(xi||yi);
+    var xd=x.due||"",yd=y.due||"";
+    x.due=xd&&yd?(xd>yd?xd:yd):(xd||yd);
+  });
+  var seen={},custom=[];
+  (store.custom||[]).concat(imp.custom||[]).forEach(function(w){
+    var k=w&&String(w.en||"").toLowerCase();
+    if(k&&!seen[k]){seen[k]=true;custom.push(w);}
+  });
+  store.custom=custom;
+  if(imp.streak&&(imp.streak.count||0)>((store.streak||{}).count||0))store.streak=imp.streak;
+  if(imp.extraNew&&store.extraNew&&imp.extraNew.date===store.extraNew.date)
+    store.extraNew.n=Math.max(store.extraNew.n||0,imp.extraNew.n||0);
+  else if(imp.extraNew&&(!store.extraNew||(imp.extraNew.date||"")>(store.extraNew.date||"")))
+    store.extraNew=imp.extraNew;
+  if(imp.tv&&imp.tv.date){
+    if(!store.tv||(imp.tv.date>(store.tv.date||"")))store.tv=JSON.parse(JSON.stringify(imp.tv));
+    else if(imp.tv.date===store.tv.date){
+      var words={};
+      (store.tv.words||[]).concat(imp.tv.words||[]).forEach(function(w){words[String(w).toLowerCase()]=true;});
+      store.tv.words=Object.keys(words);
+      store.tv.celebratedTier=Math.max(store.tv.celebratedTier||0,imp.tv.celebratedTier||0);
+      var lr=store.tv.timerRemainingSec,ir=imp.tv.timerRemainingSec;
+      if(typeof lr==="number"&&typeof ir==="number")store.tv.timerRemainingSec=Math.min(lr,ir);
+      else if(typeof ir==="number")store.tv.timerRemainingSec=ir;
+    }
+  }
+  if(!store.stats||typeof store.stats!=="object")store.stats={};
+  var sumPractices=0;
+  Object.keys(store.progress).forEach(function(k){
+    var p=store.progress[k];if(p)sumPractices+=(typeof p.practices==="number"?p.practices:((p.correct||0)+(p.wrong||0)));
+  });
+  store.stats.totalPractice=Math.max(store.stats.totalPractice||0,
+    (imp.stats&&imp.stats.totalPractice)||0,sumPractices);
+  var after=learnedCount(store.progress);
+  return {before:before,after:after,added:Math.max(0,after-before)};
+}
+// IMPORT-END
+
 /* ---------- 加單字 ---------- */
 function renderAdd(msg){
   app.innerHTML='<h1>加單字</h1><p class="sub">在這裡打字加入的單字，會存在這支手機裡，排進還沒學的清單接續學習。</p>'
@@ -982,6 +1075,14 @@ function renderAdd(msg){
           +'<button class="mini" data-speak="'+esc(w.en)+'" aria-label="聽發音">🔊</button>'
           +'<button class="mini" data-del="'+i+'" aria-label="刪除 '+esc(w.en)+'">✕</button></div>';
       }).join("")+'</section>':"")
+    +'<section class="card"><h2>匯入舊版進度</h2>'
+    +'<p class="small">把舊連結匯出的進度代碼貼進來，會跟現在的進度合併（已學字累積、不會清零），之後自動同步到另一支手機。</p>'
+    +'<button class="btn ghost" id="importBtn">貼上進度代碼匯入</button>'
+    +'<div id="importZone" class="hidden" style="margin-top:12px">'
+    +'<label for="importText">進度代碼</label>'
+    +'<textarea id="importText" placeholder="貼上匯出的代碼（也可以直接貼 JSON）" autocomplete="off" autocapitalize="none" spellcheck="false"></textarea>'
+    +'<div class="feedback bad" id="importErr"></div>'
+    +'<button class="btn" id="importGoBtn">合併匯入</button></div></section>'
     +'<section class="card"><h2>重新開始</h2><p class="small">把這支手機上的練習進度全部清掉，從第一天重新背。</p>'
     +'<button class="btn ghost" id="resetBtn">清除全部進度</button><div id="resetZone"></div></section>';
   document.getElementById("addBtn").addEventListener("click",function(){
@@ -1002,6 +1103,22 @@ function renderAdd(msg){
       if(w)delete store.progress[w.en.toLowerCase()];
       save();renderAdd();
     });
+  });
+  document.getElementById("importBtn").addEventListener("click",function(){
+    var z=document.getElementById("importZone");
+    z.classList.toggle("hidden");
+    if(!z.classList.contains("hidden"))document.getElementById("importText").focus();
+  });
+  document.getElementById("importGoBtn").addEventListener("click",function(){
+    var err=document.getElementById("importErr");
+    try{
+      var imp=parseImportCode(document.getElementById("importText").value);
+      var r=mergeImportedStore(imp);
+      save(); /* sync.js 包過的 save 會觸發同步上傳 */
+      renderAdd("匯入完成！累積已學 "+r.after+" 個字"+(r.added?"（新增 "+r.added+" 個）":"")+"，進度會自動同步。");
+    }catch(e){
+      err.textContent="代碼看不懂，請確認整段都有複製到，再貼一次。";
+    }
   });
   document.getElementById("resetBtn").addEventListener("click",function(){
     document.getElementById("resetZone").innerHTML=
