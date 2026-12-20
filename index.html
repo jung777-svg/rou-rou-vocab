@@ -425,7 +425,15 @@ function flushLineTvNotifications(){
     }).then(function(){delete lineNotifyInFlight[id];});
   });
 }
-window.addEventListener("load",flushLineTvNotifications);
+window.addEventListener("load",function(){
+  try{
+    var tv=store&&store.tv;
+    if(tv&&tv.date===todayStr()&&(tv.celebratedTier||0)>0){
+      queueLineTvNotify(tv.celebratedTier,(tv.words||[]).length);
+    }
+  }catch(e){}
+  flushLineTvNotifications();
+});
 function ensureTv(){
   var t=todayStr();
   if(!store.tv||store.tv.date!==t){
