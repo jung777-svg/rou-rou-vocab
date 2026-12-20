@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<link rel="icon" href="data:," />
+<title>柔柔背單字</title>
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+</style>
+<style>
+  :root{
+    --bg:#eaf6f3; --card:#ffffff; --ink:#173f3a; --muted:#5b7a74;
+    --teal:#0e8a7b; --teal-dark:#0a6b5f; --coral:#ff7a59; --sun:#ffc53d;
+    --sky:#dff1fb; --line:#cfe6e0; --good:#1a9e54; --bad:#e5484d;
+    --chip:#e6f4f1; --shadow:0 10px 28px rgba(14,90,80,.13);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#0d2422;--card:#17322f;--ink:#eafff8;--muted:#a7c8c0;--teal:#2cc4ae;--teal-dark:#25a892;
+      --sky:#1d3a44;--line:#2a4a45;--chip:#1f403b;--shadow:0 10px 28px rgba(0,0,0,.35)}
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+    background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55}
+  .wrap{max-width:640px;margin:0 auto;padding:18px 16px 110px}
+  h1{font-size:30px;margin:2px 0 2px;letter-spacing:.02em}
+  h2{font-size:21px;margin:0 0 10px}
+  .sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+  .hero{background:linear-gradient(135deg,var(--teal),#17a7c4);color:#fff;border:none}
+  .hero .sub{color:#d8fff4}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+  .stat{background:rgba(255,255,255,.18);border-radius:16px;padding:12px 6px;text-align:center}
+  .stat b{display:block;font-size:28px;line-height:1.1}
+  .stat span{font-size:13px;opacity:.92}
+  .bar{height:16px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+  .bar i{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .5s}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;
+    border:none;border-radius:18px;background:var(--coral);color:#fff;font-size:21px;font-weight:800;
+    cursor:pointer;padding:14px 18px;font-family:inherit;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+  .btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+  .btn.teal{background:var(--teal)}
+  .btn.ghost{background:var(--chip);color:var(--ink);box-shadow:none;font-size:17px;min-height:52px}
+  .btn:disabled{opacity:.45;cursor:default}
+  .row{display:flex;gap:10px}.row>*{flex:1}
+  .mission{display:flex;gap:12px;margin-bottom:14px}
+  .mission div{flex:1;background:var(--sky);border-radius:16px;padding:14px;text-align:center}
+  .mission b{display:block;font-size:30px;color:var(--teal-dark)}
+  .todaywords{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .todaywords span{background:var(--chip);border:2px solid var(--line);border-radius:99px;
+    padding:6px 14px;font-weight:800;font-size:16px}
+  .todaywords span small{color:var(--muted);font-weight:700;margin-left:6px}
+  .todaylabel{font-weight:900;margin:0 0 8px}
+  @media (prefers-color-scheme:dark){.mission b{color:var(--teal)}}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:14px;font-weight:700}
+  .steps div{background:var(--chip);border-radius:14px;padding:10px 2px}
+  .steps b{display:block;font-size:20px;color:var(--teal)}
+  .note{font-size:14.5px;color:var(--muted);margin:12px 2px 0}
+  /* bottom nav */
+  nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);
+    display:flex;z-index:20;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  nav button{flex:1;background:none;border:none;font-family:inherit;font-size:15px;font-weight:800;
+    color:var(--muted);min-height:64px;cursor:pointer;padding:8px 2px}
+  nav button.on{color:var(--teal)}
+  nav button span{display:block;font-size:22px;line-height:1.15}
+  /* practice */
+  .pbar{height:14px;background:var(--chip);border-radius:99px;overflow:hidden;margin-bottom:14px}
+  .pbar i{display:block;height:100%;background:var(--teal);transition:width .4s}
+  .tag{display:inline-block;background:var(--sun);color:#5c4300;font-weight:800;font-size:13.5px;
+    border-radius:99px;padding:3px 12px;margin-bottom:10px}
+  .bigword{font-size:52px;font-weight:900;text-align:center;margin:8px 0 2px;word-break:break-word;line-height:1.15}
+  .meaning{font-size:24px;text-align:center;font-weight:700;margin:6px 0 14px}
+  .syl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 16px}
+  .syl button{min-height:52px;padding:8px 18px;border-radius:14px;border:2px solid var(--teal);
+    background:var(--chip);color:var(--ink);font-size:22px;font-weight:800;cursor:pointer;font-family:inherit}
+  .syl button.picked{background:var(--teal);color:#fff}
+  .opts{display:grid;gap:12px;margin-top:14px}
+  .opt{min-height:62px;border-radius:16px;border:3px solid var(--line);background:var(--card);color:var(--ink);
+    font-size:20px;font-weight:700;cursor:pointer;padding:12px 16px;font-family:inherit;text-align:center}
+  .opt.right{border-color:var(--good);background:#e2f7e9;color:#0d5c2e}
+  .opt.wrong{border-color:var(--bad);background:#fde8e8;color:#8c1d20}
+  @media (prefers-color-scheme:dark){.opt.right{background:#123c24;color:#b8f4cd}.opt.wrong{background:#472022;color:#ffc9ca}}
+  .feedback{text-align:center;font-size:20px;font-weight:800;min-height:32px;margin:14px 0 4px}
+  .feedback.good{color:var(--good)}.feedback.bad{color:var(--bad)}
+  input[type=text]{width:100%;min-height:60px;border:3px solid var(--line);border-radius:16px;padding:12px 16px;
+    font-size:22px;font-family:inherit;background:var(--card);color:var(--ink);text-align:center}
+  input[type=text]:focus{outline:none;border-color:var(--teal)}
+  .prompt{text-align:center;font-size:19px;font-weight:700;color:var(--muted);margin:0}
+  .speakbtn{width:92px;height:92px;border-radius:50%;border:none;background:var(--teal);color:#fff;
+    font-size:40px;cursor:pointer;display:block;margin:14px auto;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+  .speakbtn:active{transform:translateY(3px)}
+  .stars{text-align:center;font-size:44px;letter-spacing:6px;color:var(--sun);margin:6px 0}
+  /* 考卷式句子填空 */
+  .sentence{font-size:22px;line-height:1.65;font-weight:600;background:var(--sky);
+    border-radius:16px;padding:16px 18px;margin:14px 0;text-align:left}
+  .sentence mark{background:var(--sun);color:#5c4300;border-radius:6px;padding:0 6px;font-weight:900}
+  .sentence .blank{display:inline-block;min-width:110px;text-align:center;border-bottom:4px solid var(--teal);
+    color:var(--teal-dark);font-weight:900;padding:0 8px}
+  @media (prefers-color-scheme:dark){.sentence .blank{color:var(--teal)}}
+  .sentence .blank.right{color:var(--good);border-color:var(--good)}
+  .sentence .blank.wrong{color:var(--bad);border-color:var(--bad)}
+  .wordbank{display:flex;flex-wrap:wrap;gap:10px;border:3px solid var(--ink);border-radius:14px;
+    padding:14px;margin:14px 0;background:var(--card)}
+  .wordbank .opt{flex:1 1 42%;min-height:56px;font-size:19px}
+  .opt.best{text-align:left}
+  .opt .letter{color:var(--teal);font-weight:900;margin-right:8px}
+  .sentfb{display:block;font-size:18px;font-weight:700;margin-top:6px;line-height:1.5}
+  /* 學新字卡片壓縮高度，讓「下一個」不用捲動就按得到 */
+  .learn .bigword{font-size:44px}
+  .learn .meaning{margin-bottom:4px}
+  .learn .sentence{font-size:20px;line-height:1.55;padding:13px 16px;margin:10px 0}
+  .learn .syl{margin:8px 0 12px}
+  .learn .btn{min-height:54px;padding:10px 12px;font-size:19px}
+  .learn .btn.ghost{min-height:50px;font-size:16px}
+  /* 電視時間獎勵 */
+  .tvcard{background:linear-gradient(135deg,#fff7e0,#ffe9ec);border-color:var(--sun)}
+  @media (prefers-color-scheme:dark){.tvcard{background:linear-gradient(135deg,#3a2f10,#3d2126)}}
+  .tvhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .tvhead h2{margin:0}
+  .tvcount{font-weight:900;color:var(--teal-dark)}
+  @media (prefers-color-scheme:dark){.tvcount{color:var(--teal)}}
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;text-align:center}
+  .tier{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:9px 2px;font-size:14.5px;font-weight:700;color:var(--muted)}
+  .tier b{display:block;font-size:19px;color:var(--ink)}
+  .tier.done{border-color:var(--good);background:#e2f7e9;color:#0d5c2e}
+  .tier.done b{color:#0d5c2e}
+  @media (prefers-color-scheme:dark){.tier.done{background:#123c24;color:#b8f4cd}.tier.done b{color:#b8f4cd}}
+  .tvbar{height:14px;background:rgba(0,0,0,.10);border-radius:99px;overflow:hidden;margin:6px 0 10px}
+  @media (prefers-color-scheme:dark){.tvbar{background:rgba(255,255,255,.16)}}
+  .tvbar i{display:block;height:100%;background:var(--coral);border-radius:99px;transition:width .5s}
+  .tvnext{font-size:16.5px;font-weight:800;margin:0 0 12px}
+  .tvclock{font-size:46px;font-weight:900;text-align:center;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+  .tvstatus{text-align:center;color:var(--muted);font-size:14.5px;margin:2px 0 12px;min-height:22px}
+  .overlay{position:fixed;inset:0;background:rgba(10,40,36,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+  .modal{background:var(--card);color:var(--ink);border-radius:26px;padding:28px 22px;max-width:420px;width:100%;text-align:center;box-shadow:var(--shadow);animation:pop .35s ease}
+  .modal .bigicon{font-size:64px;line-height:1.15}
+  .modal h2{font-size:27px;margin:6px 0}
+  .modal p{font-size:18px;margin:6px 0 18px}
+  @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+  @media (prefers-reduced-motion:reduce){.modal{animation:none}}
+  /* word list */
+  .search{margin-bottom:12px;text-align:left!important;font-size:18px!important}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .filters button{min-height:44px;padding:8px 16px;border-radius:99px;border:2px solid var(--line);
+    background:var(--card);color:var(--ink);font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
+  .filters button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  .word{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);
+    border-radius:16px;padding:12px 14px;margin-bottom:10px}
+  .word .w{flex:1;min-width:0}
+  .word .en{font-size:21px;font-weight:900}
+  .word .zh{color:var(--muted);font-size:15px}
+  .badge{font-size:12.5px;font-weight:800;border-radius:99px;padding:3px 10px;background:var(--chip);white-space:nowrap}
+  .badge.master{background:#e2f7e9;color:#0d5c2e}.badge.due{background:#fff1cf;color:#7a5a00}
+  @media (prefers-color-scheme:dark){.badge.master{background:#123c24;color:#b8f4cd}.badge.due{background:#4a3a08;color:#ffe08a}}
+  .mini{min-width:52px;min-height:52px;border-radius:50%;border:none;background:var(--chip);color:var(--teal);
+    font-size:22px;cursor:pointer;flex:none}
+  label{display:block;font-weight:800;margin:14px 0 6px}
+  .hidden{display:none!important}
+  .center{text-align:center}
+  .small{font-size:14px;color:var(--muted)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<nav id="nav">
+  <button data-view="home"><span>🏠</span>首頁</button>
+  <button data-view="words"><span>📖</span>單字庫</button>
+  <button data-view="add"><span>➕</span>加單字</button>
+</nav>
+
+<script>
+"use strict";
+/* 柔柔目前的 59 個單字（家長主字庫同步） */
+var BUILTIN = [
+["condition","狀況；狀態","con-di-tion"],["defense","保護，防護","de-fense"],
+["compose","作曲；創作","com-pose"],["distinct","顯著的，明顯的","dis-tinct"],
+["found","創建；創立；創辦","found"],["detect","發現，察覺","de-tect"],
+["surroundings","周圍環境；事物","sur-round-ings"],["register","登記，註冊","reg-is-ter"],
+["contribution","貢獻，奉獻；捐款","con-tri-bu-tion"],["tragic","哀痛的；悲慘的","tra-gic"],
+["confuse","使困惑","con-fuse"],["camouflage","偽裝","cam-ou-flage"],
+["rights","權利","rights"],["influential","有影響力的","in-flu-en-tial"],
+["sibling","兄弟姐妹","sib-ling"],["harsh","嚴酷的","harsh"],
+["texture","質地；質感","tex-ture"],["advertisement","廣告","ad-ver-tise-ment"],
+["career","職業；事業","ca-reer"],["melody","旋律","mel-o-dy"],
+["lyrics","歌詞","lyr-ics"],["improvise","臨時做；即興做","im-pro-vise"],
+["therapy","治療；療法","ther-a-py"],["therapist","治療師","ther-a-pist"],
+["approved","批准的，核准的；認可的","ap-proved"],["rhythm","節奏","rhythm"],
+["transform","改變","trans-form"],["violence","暴力行為","vi-o-lence"],
+["pioneer","先驅，先鋒，創始人","pi-o-neer"],["manage","管理，掌管；經營","man-age"],
+["arrivals","入境","ar-ri-vals"],["technique","方法","tech-nique"],
+["blizzard","暴風雪","bliz-zard"],["signal","訊號","sig-nal"],
+["depend on","取決於","de-pend-on"],["departures","出境","de-par-tures"],
+["effect","效果","ef-fect"],["thunder","打雷","thun-der"],
+["lightning","閃電","light-ning"],["rare","稀有的，罕見的","rare"],
+["direction","方向","di-rec-tion"],["melt","融化","melt"],
+["horizon","地平線","ho-ri-zon"],["heatwave","熱浪","heat-wave"],
+["cellar","地窖，地下室","cel-lar"],["basement","地下室","base-ment"],
+["float","漂浮","float"],["boarding pass","登機證","board-ing-pass"],
+["depth","深度","depth"],["continent","洲，大陸","con-ti-nent"],
+["experience","經歷，經驗","ex-pe-ri-ence"],["angle","角度","an-gle"],
+["contribute to","促成，有助於","con-trib-ute-to"],["contribute","貢獻，捐助","con-trib-ute"],
+["form","形成","form"],["board","登機，登船","board"],
+["parachute","降落傘","par-a-chute"],["college","學院","col-lege"],
+["smock","工作罩衣","smock"]
+];
+/* 考卷式例句：每句挖空一個現有單字，句子裡有上下文線索（___ 是空格） */
+var SENTENCES={
+"condition":"The doctor checked the sick dog and said its ___ was getting better, so it could go home soon.",
+"defense":"The castle walls were built for ___, so enemies could not get inside easily.",
+"compose":"She loves music, so she wants to ___ a song for the school show.",
+"distinct":"The two birds look similar, but one has a ___ red spot on its wing, so we can tell them apart.",
+"found":"Long ago, a teacher decided to ___ a school in the small village so children could learn.",
+"detect":"Dogs can ___ smells that people cannot notice, so they help find lost things.",
+"surroundings":"When the rabbit moved to a new forest, it looked around carefully to learn about its new ___.",
+"register":"Before the race, you must ___ your name at the desk so the teachers know you are joining.",
+"contribution":"Her ___ to the class project was a beautiful poster that helped everyone understand the topic.",
+"tragic":"It was a ___ story because the hero lost his home in the fire and had to start again.",
+"confuse":"The two similar words may ___ students, so the teacher wrote examples on the board.",
+"camouflage":"The frog uses ___ to hide in the leaves, so hungry birds cannot see it.",
+"rights":"Every child has ___ to learn and play safely, and adults must protect them.",
+"influential":"She is an ___ leader because many people listen to her ideas and follow her example.",
+"sibling":"My older ___ helps me with homework, and we play together after dinner.",
+"harsh":"The desert is a ___ place because it is very hot in the day and has almost no water.",
+"texture":"I like the soft ___ of this blanket because it feels smooth against my skin.",
+"advertisement":"We saw an ___ for the new toy on TV, and it made many children want to buy it.",
+"career":"He wants a ___ as a doctor because he hopes to help sick people when he grows up.",
+"melody":"The ___ of the song is easy to remember, so we kept humming it all day.",
+"lyrics":"I know the ___ of this song by heart, so I can sing every word without looking.",
+"improvise":"During the play, the actor forgot his lines, so he had to ___ and make up words to keep the story going.",
+"therapy":"After hurting his leg, he went to ___ every week to practice walking again.",
+"therapist":"The ___ helped the boy practice speaking clearly after his accident.",
+"approved":"Only ___ books can be put in the classroom library because the teacher checked them first.",
+"rhythm":"Clap your hands to the ___ of the music and try to stay on the beat.",
+"transform":"A caterpillar can ___ into a butterfly after resting in its cocoon.",
+"violence":"The school says no to ___ because students should solve problems with words, not fighting.",
+"pioneer":"She was a ___ in space travel because she was one of the first people to try something new and difficult.",
+"manage":"Our class leader helps ___ the team by giving everyone a job to do.",
+"arrivals":"At the airport, we waited in the ___ area to welcome Grandma after her flight landed.",
+"technique":"The artist uses a special ___ with small dots to make the picture look bright.",
+"blizzard":"The ___ covered the roads with deep snow, so school was closed for two days.",
+"signal":"The ship sent a ___ with flashing lights to ask for help at sea.",
+"depend on":"Whether we can have a picnic will ___ the weather, so we must check the sky first.",
+"departures":"At the airport, travelers go to the ___ area before they fly to another city.",
+"effect":"Drinking water has a good ___ on your body because it helps you stay healthy.",
+"thunder":"We heard loud ___ after the flash in the sky, so we ran inside before the rain.",
+"lightning":"A bright flash of ___ lit up the dark sky during the storm.",
+"rare":"Seeing snow in this warm city is very ___ because it almost never happens here.",
+"direction":"We walked in the wrong ___ at first, so we had to turn around and go the other way.",
+"melt":"Put the ice in the sun and it will ___ into water.",
+"horizon":"At sunset, the sun slowly goes down below the ___ where the sky meets the sea.",
+"heatwave":"During the ___, it was so hot for many days that people stayed inside and drank lots of water.",
+"cellar":"Grandpa keeps potatoes in the cool ___ under the house so they stay fresh all winter.",
+"basement":"Our washing machine is in the ___, the room under the first floor of our house.",
+"float":"A leaf can ___ on the water because it is very light.",
+"boarding pass":"Show your ___ at the gate so the worker knows your seat on the plane.",
+"depth":"We measured the ___ of the pool to make sure the water was not too deep for children.",
+"continent":"Australia is both a country and a ___, a very large piece of land surrounded by water.",
+"experience":"Traveling alone was a new ___ for her, and she learned many things from it.",
+"angle":"The roof makes a sharp ___ where its two sides meet at the top.",
+"contribute to":"Planting trees can ___ cleaner air because trees take in dirty air.",
+"contribute":"Everyone can ___ some money to help build a new library for the village.",
+"form":"Dark clouds began to ___ in the sky, so we knew rain was coming.",
+"board":"Passengers must show their tickets before they ___ the plane.",
+"parachute":"The skydiver opened his ___ so he could fall slowly and land safely.",
+"college":"After high school, my sister will go to ___ to study art.",
+"smock":"The artist wears a ___ over her clothes so paint does not make them dirty."
+};
+/* 詞性分組：三選一的干擾選項用同詞性的字，跟考卷 A-2 一樣 */
+var POS={
+verb:["compose","found","detect","register","confuse","improvise","transform","manage","melt","float","board","form","contribute","contribute to","depend on"],
+adj:["distinct","tragic","influential","harsh","approved","rare"],
+noun:["condition","defense","surroundings","contribution","camouflage","rights","sibling","texture","advertisement","career","melody","lyrics","therapy","therapist","rhythm","violence","pioneer","arrivals","technique","blizzard","signal","departures","effect","thunder","lightning","direction","horizon","heatwave","cellar","basement","boarding pass","depth","continent","experience","angle","parachute","college","smock"]
+};
+/* 意思太接近、放進同一句都通的字，不互相當干擾選項 */
+var TOO_SIMILAR={"cellar":["basement"],"basement":["cellar"],"found":["form"],"form":["found"]};
+function sentenceOf(w){return SENTENCES[w.en.toLowerCase()]||"";}
+function fullSentence(w){return sentenceOf(w).replace("___",w.en);}
+function sentenceHtml(w,filled){
+  return esc(sentenceOf(w)).replace("___",filled
+    ?'<mark>'+esc(w.en)+'</mark>'
+    :'<span class="blank" id="blank">＿＿＿＿</span>');
+}
+var INTERVALS=[1,3,7,14,30], NEW_PER_DAY=5, KEY="rou-rou-vocab-v1";
+
+function todayStr(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function addDays(s,n){var p=s.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]+n);return todayStr(d);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+var store;
+try{store=JSON.parse(localStorage.getItem(KEY))||null;}catch(e){store=null;}
+if(!store||typeof store!=="object")store={progress:{},custom:[],streak:{last:"",count:0},extraNew:{date:"",n:0}};
+if(!store.progress)store.progress={}; if(!store.custom)store.custom=[];
+if(!store.streak)store.streak={last:"",count:0};
+if(!store.extraNew)store.extraNew={date:"",n:0};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+
+/* ---------- 累積已學與總練習次數（舊進度遷移，不清掉） ----------
+   distinct 已學字數 = progress 裡有 introduced 日期的字數，跨天不清零。
+   總練習次數另外累計：同一個字不同天（或不同次練習）再練，會再加一次。
+   舊版沒有總次數欄位，先用既有答對+答錯次數當起點；
+   昨天（或今天）已完成練習、記在電視獎勵名單裡、但還沒標成已學的字
+   （例如舊版自由練習不寫進度），補標為已學並計入累積，避免白練。 */
+(function migrateCumulative(){
+  if(!store.stats||typeof store.stats!=="object")store.stats={};
+  Object.keys(store.progress).forEach(function(k){
+    var p=store.progress[k];
+    if(p&&typeof p.practices!=="number")p.practices=(p.correct||0)+(p.wrong||0);
+  });
+  if(typeof store.stats.totalPractice!=="number"){
+    var sum=0;
+    Object.keys(store.progress).forEach(function(k){
+      var p=store.progress[k];if(p)sum+=(p.correct||0)+(p.wrong||0);
+    });
+    store.stats.totalPractice=sum;
+  }
+  if(store.tv&&Array.isArray(store.tv.words)&&store.tv.words.length){
+    var tvDate=store.tv.date||todayStr(),valid={};
+    allWords().forEach(function(w){valid[w.en.toLowerCase()]=true;});
+    store.tv.words.forEach(function(raw){
+      var k=String(raw).toLowerCase();
+      if(!valid[k])return;
+      var p=store.progress[k];
+      if(!p||!p.introduced){
+        store.progress[k]={level:1,introduced:tvDate,due:addDays(tvDate,1),
+          correct:(p&&p.correct)||0,wrong:(p&&p.wrong)||0,
+          practices:((p&&p.practices)||0)+1};
+        store.stats.totalPractice++;
+      }
+    });
+  }
+  save();
+})();
+
+/* ---------- 電視時間獎勵 ----------
+   當天完成練習的不同單字累計：5 個 → 10 分鐘、10 個 → 20 分鐘、15 個 → 30 分鐘（最高 30 分鐘）。
+   同一個字同一天重複練不重複計；每日依日期重置。 */
+function tvEarned(count){return Math.min(30,Math.floor(count/5)*10);}
+function ensureTv(){
+  var t=todayStr();
+  if(!store.tv||store.tv.date!==t){
+    /* 新的一天（或第一次用這個功能）：今天已學的新字先算進來，不讓已背的白背 */
+    var seed=[];
+    Object.keys(store.progress).forEach(function(k){
+      if(store.progress[k]&&store.progress[k].introduced===t)seed.push(k);
+    });
+    store.tv={date:t,words:seed,celebratedTier:tvEarned(seed.length),
+      timerRemainingSec:null,timerRunning:false,timerEndsAt:0,timerFinished:false};
+    save();
+  }
+  if(!Array.isArray(store.tv.words))store.tv.words=[];
+  return store.tv;
+}
+var tvLastTickPerf=0;
+/* 倒數以單調時鐘扣秒（不受裝置時間調整影響）；重新開啟頁面時再用結束時間校正關閉期間流逝的時間 */
+function syncTimer(fromTick){
+  var tv=store.tv;
+  if(!tv||!tv.timerRunning)return;
+  var nowP=performance.now();
+  var byDate=Math.ceil((tv.timerEndsAt-Date.now())/1000);
+  if(!tvLastTickPerf){
+    tv.timerRemainingSec=Math.max(0,Math.min(tv.timerRemainingSec||0,byDate));
+  }else{
+    var elapsed=(nowP-tvLastTickPerf)/1000;
+    if(fromTick)elapsed=Math.max(elapsed,0.5); /* 心跳每 0.5 秒一次，時鐘被凍結時也照樣扣 */
+    tv.timerRemainingSec=Math.max(0,Math.min((tv.timerRemainingSec||0)-elapsed,byDate));
+  }
+  tvLastTickPerf=nowP;
+  tv.timerEndsAt=Date.now()+tv.timerRemainingSec*1000;
+  save();
+}
+function tvRemainingSec(){
+  var tv=ensureTv();
+  if(tv.timerRemainingSec===null||tv.timerRemainingSec===undefined)
+    return tvEarned(tv.words.length)*60;
+  if(tv.timerRunning)syncTimer();
+  return Math.max(0,tv.timerRemainingSec);
+}
+function fmtClock(sec){
+  sec=Math.max(0,Math.ceil(sec));
+  return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");
+}
+function tvNextText(count){
+  if(count<5)return "再背 "+(5-count)+" 個單字，就獲得 10 分鐘電視時間！";
+  if(count<10)return "再背 "+(10-count)+" 個單字，電視時間變成 20 分鐘！";
+  if(count<15)return "再背 "+(15-count)+" 個單字，電視時間變成 30 分鐘！";
+  return "已達最高級：今天共獲得 30 分鐘電視時間！";
+}
+var tvAudio=null;
+function tvBeep(){
+  try{
+    if(!tvAudio)tvAudio=new (window.AudioContext||window.webkitAudioContext)();
+    if(tvAudio.state==="suspended")tvAudio.resume();
+    [0,0.35,0.7].forEach(function(delay){
+      var o=tvAudio.createOscillator(),g=tvAudio.createGain();
+      o.type="sine";o.frequency.value=880;
+      g.gain.setValueAtTime(0.0001,tvAudio.currentTime+delay);
+      g.gain.exponentialRampToValueAtTime(0.25,tvAudio.currentTime+delay+0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001,tvAudio.currentTime+delay+0.3);
+      o.connect(g);g.connect(tvAudio.destination);
+      o.start(tvAudio.currentTime+delay);o.stop(tvAudio.currentTime+delay+0.32);
+    });
+  }catch(e){}
+  try{if(navigator.vibrate)navigator.vibrate([200,100,200,100,400]);}catch(e){}
+}
+function showOverlay(html){
+  closeOverlay();
+  var ov=document.createElement("div");
+  ov.className="overlay";ov.id="overlay";
+  ov.innerHTML='<div class="modal" role="dialog" aria-modal="true">'+html+'</div>';
+  document.body.appendChild(ov);
+  return ov;
+}
+function closeOverlay(){var ov=document.getElementById("overlay");if(ov)ov.remove();}
+function showCelebration(minutes,count){
+  var ov=showOverlay('<div class="bigicon">📺🎉</div><h2>獲得電視時間！</h2>'
+    +'<p>今天背完 '+count+' 個單字<br>獲得 <b>'+minutes+' 分鐘</b>看電視時間</p>'
+    +'<button class="btn" id="ovTimerBtn">▶ 開始電視計時</button>'
+    +'<div style="height:10px"></div><button class="btn ghost" id="ovCloseBtn">太棒了，先繼續</button>');
+  ov.querySelector("#ovCloseBtn").addEventListener("click",closeOverlay);
+  ov.querySelector("#ovTimerBtn").addEventListener("click",function(){
+    var wasRunning=ensureTv().timerRunning;
+    closeOverlay();view="home";render();window.scrollTo(0,0);
+    if(!wasRunning)tvToggleTimer();
+  });
+}
+function showTimerDone(){
+  var ov=showOverlay('<div class="bigicon">⏰📺</div><h2>電視時間到囉！</h2>'
+    +'<p>今天的電視時間用完了<br>休息一下眼睛，明天背單字再換新的喔</p>'
+    +'<button class="btn" id="ovOkBtn">知道了</button>');
+  ov.querySelector("#ovOkBtn").addEventListener("click",function(){closeOverlay();render();});
+}
+function tvToggleTimer(){
+  var tv=ensureTv();
+  if(tv.timerRunning){ /* 暫停 */
+    tv.timerRemainingSec=tvRemainingSec();
+    tv.timerRunning=false;tv.timerEndsAt=0;tvLastTickPerf=0;save();
+  }else{
+    var rem=tvRemainingSec();
+    if(rem<=0)return;
+    /* 在使用者點擊時先喚醒音效，時間到才響得出來 */
+    try{
+      if(!tvAudio)tvAudio=new (window.AudioContext||window.webkitAudioContext)();
+      if(tvAudio.state==="suspended")tvAudio.resume();
+    }catch(e){}
+    tv.timerRemainingSec=rem;tv.timerRunning=true;
+    tv.timerEndsAt=Date.now()+rem*1000;tv.timerFinished=false;
+    tvLastTickPerf=performance.now();save();
+  }
+  updateTimerUI();
+}
+function updateTimerUI(){
+  var clock=document.getElementById("tvClock");
+  if(!clock)return;
+  var tv=ensureTv(),earned=tvEarned(tv.words.length),rem=tvRemainingSec();
+  var started=tv.timerRemainingSec!==null&&tv.timerRemainingSec!==undefined;
+  clock.textContent=fmtClock(rem);
+  var btn=document.getElementById("tvTimerBtn"),st=document.getElementById("tvStatus");
+  if(btn){
+    if(earned<=0){btn.disabled=true;btn.textContent="背完 5 個單字解鎖計時";}
+    else if(tv.timerFinished||rem<=0){btn.disabled=true;btn.textContent="電視時間用完囉";}
+    else if(tv.timerRunning){btn.disabled=false;btn.textContent="⏸ 暫停計時";}
+    else if(started){btn.disabled=false;btn.textContent="▶ 繼續計時";}
+    else{btn.disabled=false;btn.textContent="▶ 開始看電視計時";}
+  }
+  if(st){
+    if(earned<=0)st.textContent="背完 5 個單字，就有 10 分鐘電視時間";
+    else if(tv.timerFinished||rem<=0)st.textContent="時間到囉，休息一下眼睛";
+    else if(tv.timerRunning)st.textContent="正在倒數，看電視囉！";
+    else if(started)st.textContent="已暫停，還剩 "+fmtClock(rem);
+    else st.textContent="已獲得 "+earned+" 分鐘，按開始才會倒數";
+  }
+}
+/* 計時器心跳：離開首頁也繼續倒數，時間到跳提醒 */
+setInterval(function(){
+  if(!store.tv||store.tv.date!==todayStr())return;
+  var tv=store.tv;
+  if(!tv.timerRunning)return;
+  syncTimer(true);
+  if(tv.timerRemainingSec<=0){
+    tv.timerRunning=false;tv.timerRemainingSec=0;tv.timerEndsAt=0;
+    tv.timerFinished=true;tvLastTickPerf=0;save();
+    updateTimerUI();tvBeep();showTimerDone();
+    return;
+  }
+  updateTimerUI();
+},500);
+
+function allWords(){
+  var list=BUILTIN.map(function(w){return{en:w[0],zh:w[1],syl:w[2],custom:false};});
+  store.custom.forEach(function(w){list.push({en:w.en,zh:w.zh,syl:w.syl||w.en,custom:true});});
+  return list;
+}
+function prog(en){return store.progress[en.toLowerCase()]||null;}
+function statusOf(w){
+  var p=prog(w.en),t=todayStr();
+  if(!p||!p.introduced)return{key:"new",label:"還沒學"};
+  if(p.level>=5)return{key:"master",label:"熟練 ★"};
+  if(p.due<=t)return{key:"due",label:"今天複習"};
+  return{key:"learning",label:"學習中 · "+p.due.slice(5)+" 複習"};
+}
+/* 新單字從未學清單依序接續，不依日期輪替、不跳組：
+   學過的字永久留在已學累積裡，不再當新字，只進 1/3/7/14/30 天複習排程。
+   例如昨天已學 30 個，今天的新字就從第 31 個未學字開始；
+   昨天多背的、沒背完的都不會被重算或跳過。 */
+function todayPlan(){
+  var t=todayStr(),words=allWords(),due=[],unseen=[],introducedToday=0;
+  words.forEach(function(w){
+    var p=prog(w.en);
+    if(p&&p.introduced===t)introducedToday++;
+    if(p&&p.introduced&&p.level<5&&p.due<=t&&p.introduced!==t)due.push(w);
+    if(!p||!p.introduced)unseen.push(w);
+  });
+  var extra=(store.extraNew.date===t)?store.extraNew.n:0;
+  var allowance=Math.max(0,NEW_PER_DAY+extra-introducedToday);
+  var picked=unseen.slice(0,allowance);
+  return{due:due,newWords:picked,unseenCount:unseen.length,introducedToday:introducedToday};
+}
+
+/* 發音 */
+function speak(text,slow){
+  try{
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang="en-US";u.rate=slow?0.55:0.85;
+    var vs=speechSynthesis.getVoices();
+    for(var i=0;i<vs.length;i++){if(/^en[-_]US/i.test(vs[i].lang)){u.voice=vs[i];break;}}
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+  }catch(e){}
+}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+
+var app=document.getElementById("app"), view="home";
+function setNav(){document.querySelectorAll("#nav button").forEach(function(b){b.classList.toggle("on",b.dataset.view===view);});}
+document.querySelectorAll("#nav button").forEach(function(b){
+  b.addEventListener("click",function(){view=b.dataset.view;render();window.scrollTo(0,0);});
+});
+
+/* ---------- 首頁 ---------- */
+function renderHome(){
+  var words=allWords(),plan=todayPlan(),t=todayStr();
+  var learned=words.filter(function(w){var p=prog(w.en);return p&&p.introduced;}).length;
+  var todayNew=words.filter(function(w){var p=prog(w.en);return p&&p.introduced===t;}).length;
+  var totalPractice=(store.stats&&store.stats.totalPractice)||0;
+  var mastered=words.filter(function(w){var p=prog(w.en);return p&&p.level>=5;}).length;
+  var total=plan.due.length+plan.newWords.length;
+  var d=new Date(),week=["日","一","二","三","四","五","六"][d.getDay()];
+  var pct=words.length?Math.round(learned/words.length*100):0;
+  var tv=ensureTv(),tvCount=tv.words.length,tvMin=tvEarned(tvCount);
+  var tvCard='<section class="card tvcard">'
+    +'<div class="tvhead"><h2>📺 電視時間獎勵</h2>'
+    +'<span class="tvcount">今天已背 '+tvCount+' 個 · 已獲得 '+tvMin+' 分鐘</span></div>'
+    +'<div class="tiers">'
+    +[[5,10],[10,20],[15,30]].map(function(tier){
+        return '<div class="tier'+(tvCount>=tier[0]?" done":"")+'"><b>'+(tvCount>=tier[0]?"✓ ":"")+tier[0]+' 個單字</b>'+tier[1]+' 分鐘</div>';
+      }).join("")
+    +'</div>'
+    +'<div class="tvbar"><i style="width:'+Math.min(100,Math.round(Math.min(tvCount,15)/15*100))+'%"></i></div>'
+    +'<p class="tvnext">'+tvNextText(tvCount)+'</p>'
+    +'<div class="tvclock" id="tvClock">'+fmtClock(tvRemainingSec())+'</div>'
+    +'<p class="tvstatus" id="tvStatus"></p>'
+    +'<button class="btn" id="tvTimerBtn">▶ 開始看電視計時</button>'
+    +'<p class="note">當天完成練習的單字累計計算，同一個字重複練不重複計；每天重新計算。</p></section>';
+  var missionBtn = total>0
+    ? '<button class="btn" id="startBtn">開始今天的練習（'+total+' 個字）</button>'
+    : '<p class="center" style="font-size:20px;font-weight:800;margin:4px 0 14px">今天的任務完成啦，做得好！🎉</p>'
+      +(plan.unseenCount>0?'<button class="btn teal" id="moreBtn">再多學 5 個新字</button>':'')
+      +'<div style="height:10px"></div><button class="btn ghost" id="freeBtn">自由練習 5 個字</button>';
+  app.innerHTML=
+    '<h1>柔柔背單字</h1><p class="sub">'+(d.getMonth()+1)+' 月 '+d.getDate()+' 日（星期'+week+'）· 聽音跟讀、讀句子、填空闖關</p>'
+    +'<section class="card hero"><h2>我的進度</h2>'
+    +'<div class="stats"><div class="stat"><b>'+learned+'<small style="font-size:16px"> / '+words.length+'</small></b><span>累積已學單字</span></div>'
+    +'<div class="stat"><b>'+todayNew+'</b><span>今天新增</span></div>'
+    +'<div class="stat"><b>'+totalPractice+'</b><span>累積練習次數</span></div></div>'
+    +'<div class="bar"><i style="width:'+pct+'%"></i></div>'
+    +'<p class="sub" style="margin:2px 0 0">已學 '+pct+'% · 熟練 '+mastered+' 個 · 連續練習 '+store.streak.count+' 天，學過的一直累積</p></section>'
+    +tvCard
+    +'<section class="card"><h2>今日任務</h2>'
+    +'<div class="mission"><div><b>'+plan.newWords.length+'</b>新單字</div><div><b>'+plan.due.length+'</b>到期複習</div></div>'
+    +(plan.newWords.length
+      ?'<p class="todaylabel">今天的新單字（'+(d.getMonth()+1)+'/'+d.getDate()+'）</p>'
+       +'<div class="todaywords">'+plan.newWords.map(function(w){
+           return '<span>'+esc(w.en)+'<small>'+esc(w.zh)+'</small></span>';}).join("")+'</div>'
+      :"")
+    +(plan.due.length
+      ?'<p class="todaylabel">今天要複習</p>'
+       +'<div class="todaywords">'+plan.due.map(function(w){
+           return '<span>'+esc(w.en)+'<small>'+esc(w.zh)+'</small></span>';}).join("")+'</div>'
+      :"")
+    +missionBtn
+    +'<p class="note">新單字從還沒學的清單接續：學到哪就接著學下一個，不會跳組、也不會重學。學過的字會在 1、3、7、14、30 天後回來複習。練習像考卷一樣：從字框選字填進句子，或三選一選最適合的字，要看句子裡的線索，不能只背中文意思。</p></section>'
+    +'<section class="card"><h2>每個字這樣學</h2><div class="steps">'
+    +'<div><b>看</b>看拼法</div><div><b>聽</b>聽音跟讀</div><div><b>拆</b>拆音節拼讀</div><div><b>填</b>句子填空</div></div>'
+    +'<p class="note">新單字照片傳給爸爸媽媽加入主字庫後，這個連結版就會更新喔。</p></section>';
+  var tvBtn=document.getElementById("tvTimerBtn");
+  if(tvBtn)tvBtn.addEventListener("click",tvToggleTimer);
+  updateTimerUI();
+  var sb=document.getElementById("startBtn");
+  if(sb)sb.addEventListener("click",function(){startSession(plan.due,plan.newWords,false);});
+  var mb=document.getElementById("moreBtn");
+  if(mb)mb.addEventListener("click",function(){
+    if(store.extraNew.date!==t)store.extraNew={date:t,n:0};
+    store.extraNew.n+=5;save();render();
+  });
+  var fb=document.getElementById("freeBtn");
+  if(fb)fb.addEventListener("click",function(){
+    var learnedWords=words.filter(function(w){var p=prog(w.en);return p&&p.introduced;});
+    startSession(shuffle(learnedWords.length?learnedWords:words).slice(0,5),[],true);
+  });
+}
+
+/* ---------- 練習 ---------- */
+var S=null;
+function startSession(dueWords,newWords,free){
+  if(!dueWords.length&&!newWords.length)return;
+  S={free:!!free,learnQueue:newWords.slice(),learnIdx:0,quiz:[],qIdx:0,
+     results:{},stars:0,answered:0,totalWords:dueWords.length+newWords.length,done:0,covered:false};
+  var order=shuffle(dueWords.concat(newWords));
+  /* 以考卷題型為主：A-1 字框選字、A-2 三選一，穿插聽音與拼寫 */
+  var types=["cloze","best","listen","cloze","spell"];
+  order.forEach(function(w,i){
+    var type=types[i%types.length];
+    if((type==="cloze"||type==="best")&&!sentenceOf(w))type="meaning";
+    S.quiz.push({word:w,type:type,tries:0});
+    S.results[w.en.toLowerCase()]={word:w,firstTry:null,isNew:newWords.indexOf(w)>=0};
+  });
+  view="practice";setNav();renderPractice();
+}
+function sessionProgress(){
+  var total=S.learnQueue.length+S.quiz.length;
+  var done=S.learnIdx+S.qIdx;
+  return total?Math.min(100,Math.round(done/total*100)):100;
+}
+function renderPractice(){
+  if(S.learnIdx<S.learnQueue.length)return renderLearn(S.learnQueue[S.learnIdx]);
+  if(S.qIdx<S.quiz.length)return renderQuiz(S.quiz[S.qIdx]);
+  renderDone();
+}
+function pbar(){return '<div class="pbar"><i style="width:'+sessionProgress()+'%"></i></div>';}
+
+function renderLearn(w){
+  var syls=w.syl.split("-");
+  app.innerHTML=pbar()
+    +'<section class="card learn"><span class="tag">新單字 '+(S.learnIdx+1)+' / '+S.learnQueue.length+' · 看、聽、拆、讀句子</span>'
+    +'<div class="bigword" id="lw">'+esc(w.en)+'</div>'
+    +'<div class="meaning">'+esc(w.zh)+'</div>'
+    +(sentenceOf(w)?'<div class="sentence" id="sentBox">'+sentenceHtml(w,true)+'</div>':"")
+    +'<div class="syl">'+syls.map(function(s,i){return '<button data-syl="'+i+'">'+esc(s)+'</button>';}).join("")+'</div>'
+    +'<div class="row"><button class="btn teal" id="hearBtn">🔊 聽單字</button>'
+    +(sentenceOf(w)?'<button class="btn ghost" id="hearSentBtn">🔊 聽句子</button>':"")
+    +'<button class="btn ghost" id="slowBtn">慢速唸</button></div>'
+    +'<p class="prompt" style="margin-top:10px;font-size:16px">點音節拼讀，再大聲讀一次句子</p>'
+    +'<div id="coverZone" style="margin-top:12px">'
+    +'<button class="btn ghost" id="coverBtn">看、唸、蓋、寫、對：蓋住來拼寫</button></div>'
+    +'<div style="height:10px"></div><button class="btn" id="nextBtn">我會唸了，下一個 →</button></section>';
+  speak(w.en);
+  var hsb=document.getElementById("hearSentBtn");
+  if(hsb)hsb.addEventListener("click",function(){speak(fullSentence(w));});
+  document.getElementById("hearBtn").addEventListener("click",function(){speak(w.en);});
+  document.getElementById("slowBtn").addEventListener("click",function(){speak(w.en,true);});
+  app.querySelectorAll("[data-syl]").forEach(function(b){
+    b.addEventListener("click",function(){speak(syls[+b.dataset.syl],true);});
+  });
+  document.getElementById("coverBtn").addEventListener("click",function(){
+    document.getElementById("lw").textContent="？？？";
+    var sb2=document.getElementById("sentBox");
+    if(sb2)sb2.innerHTML=sentenceHtml(w,false);
+    document.getElementById("coverZone").innerHTML=
+      '<p class="prompt">蓋住了！聽聲音，把單字拼出來（'+esc(w.zh)+'）</p>'
+      +'<div style="height:10px"></div><input type="text" id="spellIn" autocomplete="off" autocapitalize="none" placeholder="在這裡打英文">'
+      +'<div class="feedback" id="fb"></div>'
+      +'<div class="row"><button class="btn ghost" id="hear2">🔊 再聽一次</button>'
+      +'<button class="btn teal" id="checkBtn">對答案</button></div>';
+    speak(w.en);
+    document.getElementById("hear2").addEventListener("click",function(){speak(w.en);});
+    var inp=document.getElementById("spellIn");inp.focus();
+    function check(){
+      var fb=document.getElementById("fb");
+      if(inp.value.trim().toLowerCase()===w.en.toLowerCase()){
+        fb.textContent="拼對了！"+w.en;fb.className="feedback good";
+        document.getElementById("lw").textContent=w.en;speak(w.en);
+      }else{
+        fb.textContent="再試一次，正確拼法是 "+w.en;fb.className="feedback bad";
+        document.getElementById("lw").textContent=w.en;
+      }
+      var sb3=document.getElementById("sentBox");
+      if(sb3)sb3.innerHTML=sentenceHtml(w,true);
+    }
+    document.getElementById("checkBtn").addEventListener("click",check);
+    inp.addEventListener("keydown",function(e){if(e.key==="Enter")check();});
+  });
+  document.getElementById("nextBtn").addEventListener("click",function(){S.learnIdx++;renderPractice();window.scrollTo(0,0);});
+}
+
+function distractors(w,n,field){
+  var pool=allWords().filter(function(x){return x.en.toLowerCase()!==w.en.toLowerCase();});
+  return shuffle(pool).slice(0,n).map(function(x){return x[field];});
+}
+/* 句子填空的干擾選項：同詞性、且意思不會跟正確答案太接近 */
+function sentenceDistractors(w,n){
+  var key=w.en.toLowerCase(),group=null;
+  Object.keys(POS).forEach(function(k){if(POS[k].indexOf(key)>=0)group=POS[k];});
+  var banned=(TOO_SIMILAR[key]||[]).concat([key]);
+  var pool=(group||[]).filter(function(en){return banned.indexOf(en)<0;});
+  var picked=shuffle(pool).slice(0,n);
+  if(picked.length<n){
+    var extra=allWords().map(function(x){return x.en;}).filter(function(en){
+      return banned.indexOf(en.toLowerCase())<0&&picked.indexOf(en)<0;});
+    picked=picked.concat(shuffle(extra).slice(0,n-picked.length));
+  }
+  return picked;
+}
+/* 答完第一題就立刻存檔累積，不必等整場練習完成：
+   新字馬上計入累積已學、總練習次數 +1、電視獎勵計入今天；
+   中途離開也不會白練。同一場練習裡答錯重考不重複計次。 */
+function commitResult(r,correct){
+  if(r.committed)return;
+  r.committed=true;
+  var t=todayStr(),k=r.word.en.toLowerCase();
+  var p=store.progress[k]||{level:0,introduced:"",due:"",correct:0,wrong:0,practices:0};
+  var wasIntroduced=!!p.introduced;
+  if(!wasIntroduced)p.introduced=t;
+  if(correct)p.correct=(p.correct||0)+1;else p.wrong=(p.wrong||0)+1;
+  p.practices=(p.practices||0)+1;
+  if(!wasIntroduced){p.level=1;p.due=addDays(t,1);}
+  else if(!S.free){
+    p.level=correct?Math.min(5,(p.level||1)+1):Math.max(1,(p.level||1)-1);
+    p.due=addDays(t,p.level>=5?30:(INTERVALS[Math.min(p.level,5)-1]||1));
+  }
+  store.progress[k]=p;
+  if(!store.stats||typeof store.stats!=="object")store.stats={totalPractice:0};
+  store.stats.totalPractice=(store.stats.totalPractice||0)+1;
+  if(store.streak.last!==t){
+    store.streak.count=(store.streak.last===addDays(t,-1))?store.streak.count+1:1;
+    store.streak.last=t;
+  }
+  var tv=ensureTv(),oldEarned=tvEarned(tv.words.length);
+  if(tv.words.indexOf(k)<0)tv.words.push(k);
+  var newEarned=tvEarned(tv.words.length);
+  if(newEarned>oldEarned){
+    var deltaSec=(newEarned-oldEarned)*60;
+    if(tv.timerRemainingSec!==null&&tv.timerRemainingSec!==undefined){
+      tv.timerRemainingSec=Math.max(0,tv.timerRemainingSec)+deltaSec;
+      if(tv.timerRunning)tv.timerEndsAt+=deltaSec*1000;
+      tv.timerFinished=false;
+    }
+    if(newEarned>(tv.celebratedTier||0)){
+      tv.celebratedTier=newEarned;
+      S.tvCelebration=newEarned;
+    }
+  }
+  save();
+}
+function answerQuiz(q,correct,fbEl,correctText){
+  q.tries++;
+  var r=S.results[q.word.en.toLowerCase()];
+  if(r.firstTry===null){r.firstTry=correct;commitResult(r,correct);}
+  var isSentence=(q.type==="cloze"||q.type==="best");
+  var detail=isSentence
+    ?'<span class="sentfb">'+esc(fullSentence(q.word))+'<br>'+esc(q.word.en)+' = '+esc(q.word.zh)+'</span>':"";
+  if(correct){
+    S.stars+= q.tries===1?2:1;
+    fbEl.innerHTML="答對了！★ "+esc(q.word.en)+" = "+esc(q.word.zh)+detail;fbEl.className="feedback good";
+    speak(isSentence?fullSentence(q.word):q.word.en);
+    setTimeout(function(){S.qIdx++;renderPractice();window.scrollTo(0,0);},isSentence?2600:1300);
+  }else{
+    fbEl.innerHTML="還差一點，正確答案是 "+esc(correctText)+"，等一下會再考你一次"+detail;fbEl.className="feedback bad";
+    speak(isSentence?fullSentence(q.word):q.word.en);
+    /* 過幾題再出現，換一種題型 */
+    var types=["cloze","best","listen","spell","meaning"].filter(function(t){
+      return t!==q.type&&((t!=="cloze"&&t!=="best")||sentenceOf(q.word));});
+    var again={word:q.word,type:types[Math.floor(Math.random()*types.length)],tries:q.tries};
+    var pos=Math.min(S.quiz.length,S.qIdx+3);
+    setTimeout(function(){S.quiz.splice(pos,0,again);S.qIdx++;renderPractice();window.scrollTo(0,0);},isSentence?3400:1900);
+  }
+}
+function renderQuiz(q){
+  var w=q.word,head=pbar(),body="";
+  if(q.type==="cloze"){
+    /* 考卷 A-1：從字框選字填入句子 */
+    var bank=shuffle([w.en].concat(sentenceDistractors(w,3)));
+    body='<span class="tag">考卷練習 A-1 · 字框選字</span>'
+      +'<p class="prompt">Complete the sentence with a word from the box.</p>'
+      +'<div class="wordbank">'+bank.map(function(o){return '<button class="opt" data-v="'+esc(o)+'">'+esc(o)+'</button>';}).join("")+'</div>'
+      +'<div class="sentence">'+sentenceHtml(w,false)+'</div>'
+      +'<p class="prompt">看句子裡的線索，選最適合的字填進空格</p>';
+  }else if(q.type==="best"){
+    /* 考卷 A-2：三選一，選最適合放進句子的字 */
+    var optsB=shuffle([w.en].concat(sentenceDistractors(w,2)));
+    body='<span class="tag">考卷練習 A-2 · 三選一</span>'
+      +'<p class="prompt">Choose the best answer to complete the sentence.</p>'
+      +'<div class="sentence">'+sentenceHtml(w,false)+'</div>'
+      +'<div class="opts">'+optsB.map(function(o,i){
+          return '<button class="opt best" data-v="'+esc(o)+'"><span class="letter">('+ "abc"[i] +')</span>'+esc(o)+'</button>';
+        }).join("")+'</div>';
+  }else if(q.type==="meaning"){
+    var opts=shuffle([w.zh].concat(distractors(w,3,"zh")));
+    body='<span class="tag">闖關 · 看字選意思</span><div class="bigword">'+esc(w.en)+'</div>'
+      +'<div class="row"><button class="btn ghost" id="hearBtn">🔊 聽發音</button></div>'
+      +'<div class="opts">'+opts.map(function(o){return '<button class="opt" data-v="'+esc(o)+'">'+esc(o)+'</button>';}).join("")+'</div>';
+  }else if(q.type==="listen"){
+    var opts2=shuffle([w.en].concat(distractors(w,3,"en")));
+    body='<span class="tag">闖關 · 聽音選字</span><p class="prompt">聽聽看，是哪一個單字？</p>'
+      +'<button class="speakbtn" id="hearBtn" aria-label="播放發音">🔊</button>'
+      +'<div class="opts">'+opts2.map(function(o){return '<button class="opt" data-v="'+esc(o)+'">'+esc(o)+'</button>';}).join("")+'</div>';
+  }else if(q.type==="spell"){
+    body='<span class="tag">闖關 · 看中文拼寫</span><div class="meaning" style="font-size:34px;margin-top:16px">'+esc(w.zh)+'</div>'
+      +'<p class="prompt">音節：'+esc(w.syl.split("-").map(function(){return "＿＿";}).join(" · "))+'（'+w.syl.split("-").length+' 個音節）</p>'
+      +'<div style="height:12px"></div><input type="text" id="spellIn" autocomplete="off" autocapitalize="none" placeholder="把英文拼出來">'
+      +'<div style="height:12px"></div><div class="row"><button class="btn ghost" id="hearBtn">🔊 聽發音</button>'
+      +'<button class="btn teal" id="checkBtn">送出</button></div>';
+  }else{ /* syllable order */
+    var syls=w.syl.split("-");
+    if(syls.length<2){q.type="meaning";return renderQuiz(q);}
+    body='<span class="tag">闖關 · 音節拼讀</span><p class="prompt">把音節照順序點出來，拼成「'+esc(w.zh)+'」</p>'
+      +'<div class="bigword" id="built" style="font-size:40px;min-height:56px">_</div>'
+      +'<div class="syl" id="sylPool">'+shuffle(syls.map(function(s,i){return{s:s,i:i};})).map(function(o){
+          return '<button data-i="'+o.i+'" data-s="'+esc(o.s)+'">'+esc(o.s)+'</button>';}).join("")+'</div>'
+      +'<div class="row"><button class="btn ghost" id="hearBtn">🔊 聽發音</button>'
+      +'<button class="btn ghost" id="clearBtn">重來</button></div>';
+  }
+  app.innerHTML=head+'<section class="card">'+body+'<div class="feedback" id="fb"></div></section>';
+  var fb=document.getElementById("fb"),locked=false;
+  var hb=document.getElementById("hearBtn");
+  if(hb)hb.addEventListener("click",function(){speak(w.en);});
+  if(q.type==="listen")setTimeout(function(){speak(w.en);},350);
+  app.querySelectorAll(".opt").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(locked)return;locked=true;
+      var correctVal=q.type==="meaning"?w.zh:w.en;
+      var ok=b.dataset.v===correctVal;
+      b.classList.add(ok?"right":"wrong");
+      if(!ok)app.querySelectorAll(".opt").forEach(function(x){if(x.dataset.v===correctVal)x.classList.add("right");});
+      var blank=document.getElementById("blank");
+      if(blank){blank.textContent=correctVal;blank.classList.add(ok?"right":"wrong");}
+      answerQuiz(q,ok,fb,correctVal);
+    });
+  });
+  if(q.type==="spell"){
+    var inp=document.getElementById("spellIn");inp.focus();
+    function check(){
+      if(locked)return;locked=true;
+      answerQuiz(q,inp.value.trim().toLowerCase()===w.en.toLowerCase(),fb,w.en);
+    }
+    document.getElementById("checkBtn").addEventListener("click",check);
+    inp.addEventListener("keydown",function(e){if(e.key==="Enter")check();});
+  }
+  if(q.type==="syllable"){
+    var syls2=w.syl.split("-"),picked=[];
+    var built=document.getElementById("built");
+    app.querySelectorAll("#sylPool button").forEach(function(b){
+      b.addEventListener("click",function(){
+        if(locked||b.disabled)return;
+        b.disabled=true;b.classList.add("picked");
+        picked.push(b.dataset.s);speak(b.dataset.s,true);
+        built.textContent=picked.join("-");
+        if(picked.length===syls2.length){
+          locked=true;
+          answerQuiz(q,picked.join("-")===w.syl,fb,w.syl+"（"+w.en+"）");
+        }
+      });
+    });
+    document.getElementById("clearBtn").addEventListener("click",function(){
+      if(locked)return;picked=[];built.textContent="_";
+      app.querySelectorAll("#sylPool button").forEach(function(b){b.disabled=false;b.classList.remove("picked");});
+    });
+  }
+}
+function finishSession(){
+  if(S.finished)return;
+  S.finished=true;
+  /* 每個字答完時已即時存檔累積（commitResult）；這裡只補上漏掉的，確保不重複計 */
+  Object.keys(S.results).forEach(function(k){
+    var r=S.results[k];
+    if(!r.committed&&r.firstTry!==null)commitResult(r,r.firstTry);
+  });
+  save();
+}
+function renderDone(){
+  finishSession();
+  var keys=Object.keys(S.results);
+  var firstRight=keys.filter(function(k){return S.results[k].firstTry;}).length;
+  var starCount=keys.length&&firstRight===keys.length?3:(firstRight>=keys.length/2?2:1);
+  var tv=ensureTv(),tvCount=tv.words.length,tvMin=tvEarned(tvCount);
+  var all=allWords(),learnedTotal=all.filter(function(w){var p=prog(w.en);return p&&p.introduced;}).length;
+  app.innerHTML='<section class="card center"><h2 style="font-size:28px">練習完成！</h2>'
+    +'<div class="stars">'+"★★★".slice(0,starCount)+'<span style="opacity:.25">'+"★★★".slice(starCount)+'</span></div>'
+    +'<p style="font-size:19px">這次練了 '+keys.length+' 個字，第一次就答對 '+firstRight+' 個<br>得到 '+S.stars+' 顆小星星<br>'
+    +'<b>累積已學 '+learnedTotal+' / '+all.length+' 個 · 累積練習 '+((store.stats&&store.stats.totalPractice)||0)+' 次</b></p>'
+    +'<div class="sentence center" style="text-align:center">📺 今天已背 <b>'+tvCount+'</b> 個單字，已獲得 <b>'+tvMin+' 分鐘</b>電視時間<br>'
+    +'<span style="font-size:16px">'+tvNextText(tvCount)+'</span></div>'
+    +(tvMin>0&&!tv.timerFinished&&tvRemainingSec()>0
+      ?'<button class="btn" id="tvDoneBtn">'+(tv.timerRunning?"📺 電視計時進行中（剩 "+fmtClock(tvRemainingSec())+"）":"▶ 開始電視計時（剩 "+fmtClock(tvRemainingSec())+"）")+'</button><div style="height:10px"></div>'
+      :"")
+    +'<div class="opts" style="text-align:left">'+keys.map(function(k){
+        var r=S.results[k];
+        return '<div class="word"><div class="w"><div class="en">'+esc(r.word.en)+'</div><div class="zh">'+esc(r.word.zh)+'</div></div>'
+          +'<span class="badge '+(r.firstTry?"master":"due")+'">'+(r.firstTry?"答對了":"再複習")+'</span>'
+          +'<button class="mini" data-speak="'+esc(r.word.en)+'" aria-label="聽發音">🔊</button></div>';
+      }).join("")+'</div>'
+    +'<p class="note center">答錯的字明天會再回來複習，答對的字會隔更久才出現。</p>'
+    +'<div style="height:8px"></div><button class="btn" id="homeBtn">回首頁</button></section>';
+  app.querySelectorAll("[data-speak]").forEach(function(b){
+    b.addEventListener("click",function(){speak(b.dataset.speak);});
+  });
+  document.getElementById("homeBtn").addEventListener("click",function(){view="home";render();window.scrollTo(0,0);});
+  var tvDoneBtn=document.getElementById("tvDoneBtn");
+  if(tvDoneBtn)tvDoneBtn.addEventListener("click",function(){
+    var wasRunning=ensureTv().timerRunning;
+    view="home";render();window.scrollTo(0,0);
+    if(!wasRunning)tvToggleTimer();
+  });
+  if(S.tvCelebration){
+    var celebMin=S.tvCelebration;S.tvCelebration=0;
+    setTimeout(function(){showCelebration(celebMin,ensureTv().words.length);},450);
+  }
+}
+
+/* ---------- 單字庫 ---------- */
+var wordFilter="all",wordQuery="";
+function renderWords(){
+  var words=allWords();
+  var counts={all:words.length,learned:0,new:0,learning:0,due:0,master:0};
+  words.forEach(function(w){
+    counts[statusOf(w).key]++;
+    var p=prog(w.en);if(p&&p.introduced)counts.learned++;
+  });
+  var shown=words.filter(function(w){
+    if(wordFilter==="learned"){var p=prog(w.en);if(!p||!p.introduced)return false;}
+    else if(wordFilter!=="all"&&statusOf(w).key!==wordFilter)return false;
+    if(wordQuery&&w.en.toLowerCase().indexOf(wordQuery)<0&&w.zh.indexOf(wordQuery)<0)return false;
+    return true;
+  });
+  var filters=[["all","全部"],["learned","已學"],["new","還沒學"],["due","今天複習"],["learning","學習中"],["master","熟練"]];
+  app.innerHTML='<h1>單字庫</h1><p class="sub">共 '+words.length+' 個字 · 累積已學 '+counts.learned+' 個 · 還沒學 '+counts.new+' 個，點喇叭聽發音</p>'
+    +'<input type="text" class="search" id="q" placeholder="搜尋英文或中文" value="'+esc(wordQuery)+'">'
+    +'<div class="filters">'+filters.map(function(f){
+        return '<button data-f="'+f[0]+'" class="'+(wordFilter===f[0]?"on":"")+'">'+f[1]+' '+counts[f[0]]+'</button>';
+      }).join("")+'</div>'
+    +(shown.length?shown.map(function(w){
+        var st=statusOf(w),p=prog(w.en),isLearned=!!(p&&p.introduced);
+        var lvl=isLearned?Math.min(5,Math.max(0,p.level||0)):0;
+        var stars="★★★★★".slice(0,lvl)+'<span style="opacity:.3">'+"★★★★★".slice(lvl)+'</span>';
+        var meta=isLearned
+          ?'已學 · 熟練度 '+stars+' · 練習 '+(p.practices||0)+' 次 · '+p.introduced.slice(5).replace("-","/")+' 學的'
+          :'還沒學 · 熟練度 '+stars;
+        return '<div class="word"><div class="w"><div class="en">'+esc(w.en)+(w.custom?' <span class="badge">自己加的</span>':"")+'</div>'
+          +'<div class="zh">'+esc(w.syl)+' · '+esc(w.zh)+'<br>'+meta+'</div></div>'
+          +'<span class="badge '+st.key+'">'+st.label+'</span>'
+          +'<button class="mini" data-speak="'+esc(w.en)+'" aria-label="聽 '+esc(w.en)+' 的發音">🔊</button></div>';
+      }).join(""):'<p class="center small">找不到符合的單字</p>');
+  var q=document.getElementById("q");
+  q.addEventListener("input",function(){wordQuery=q.value.trim().toLowerCase();var pos=q.selectionStart;renderWords();
+    var nq=document.getElementById("q");nq.focus();nq.setSelectionRange(pos,pos);});
+  app.querySelectorAll("[data-f]").forEach(function(b){
+    b.addEventListener("click",function(){wordFilter=b.dataset.f;renderWords();});
+  });
+  app.querySelectorAll("[data-speak]").forEach(function(b){
+    b.addEventListener("click",function(){speak(b.dataset.speak);});
+  });
+}
+
+/* ---------- 加單字 ---------- */
+function renderAdd(msg){
+  app.innerHTML='<h1>加單字</h1><p class="sub">在這裡打字加入的單字，會存在這支手機裡，排進還沒學的清單接續學習。</p>'
+    +'<section class="card">'
+    +(msg?'<p class="feedback good" style="margin-top:0">'+esc(msg)+'</p>':"")
+    +'<label for="en">英文單字</label><input type="text" id="en" autocomplete="off" autocapitalize="none" placeholder="例如：apple">'
+    +'<label for="zh">中文意思</label><input type="text" id="zh" placeholder="例如：蘋果">'
+    +'<label for="syl">音節拆分（可以不填）</label><input type="text" id="syl" autocomplete="off" autocapitalize="none" placeholder="例如：ap-ple">'
+    +'<div class="feedback bad" id="err"></div>'
+    +'<button class="btn" id="addBtn">加入單字庫</button>'
+    +'<p class="note">新單字照片傳給爸爸媽媽加入主字庫後，這個連結版就會更新喔。</p></section>'
+    +(store.custom.length?'<section class="card"><h2>自己加的單字（'+store.custom.length+'）</h2>'
+      +store.custom.map(function(w,i){
+        return '<div class="word"><div class="w"><div class="en">'+esc(w.en)+'</div><div class="zh">'+esc(w.zh)+'</div></div>'
+          +'<button class="mini" data-speak="'+esc(w.en)+'" aria-label="聽發音">🔊</button>'
+          +'<button class="mini" data-del="'+i+'" aria-label="刪除 '+esc(w.en)+'">✕</button></div>';
+      }).join("")+'</section>':"")
+    +'<section class="card"><h2>重新開始</h2><p class="small">把這支手機上的練習進度全部清掉，從第一天重新背。</p>'
+    +'<button class="btn ghost" id="resetBtn">清除全部進度</button><div id="resetZone"></div></section>';
+  document.getElementById("addBtn").addEventListener("click",function(){
+    var en=document.getElementById("en").value.trim().toLowerCase();
+    var zh=document.getElementById("zh").value.trim();
+    var syl=document.getElementById("syl").value.trim().toLowerCase()||en;
+    var err=document.getElementById("err");
+    if(!en||!zh){err.textContent="英文和中文都要填喔";return;}
+    if(allWords().some(function(w){return w.en.toLowerCase()===en;})){err.textContent="這個字已經在單字庫裡了";return;}
+    store.custom.push({en:en,zh:zh,syl:syl});save();
+    renderAdd("已加入「"+en+"」，已排進還沒學的清單接續學習！");
+  });
+  app.querySelectorAll("[data-speak]").forEach(function(b){b.addEventListener("click",function(){speak(b.dataset.speak);});});
+  app.querySelectorAll("[data-del]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var w=store.custom[+b.dataset.del];
+      store.custom.splice(+b.dataset.del,1);
+      if(w)delete store.progress[w.en.toLowerCase()];
+      save();renderAdd();
+    });
+  });
+  document.getElementById("resetBtn").addEventListener("click",function(){
+    document.getElementById("resetZone").innerHTML=
+      '<p class="feedback bad">真的要全部清掉嗎？</p><div class="row">'
+      +'<button class="btn ghost" id="resetNo">不要</button><button class="btn" id="resetYes">確定清除</button></div>';
+    document.getElementById("resetNo").addEventListener("click",function(){renderAdd();});
+    document.getElementById("resetYes").addEventListener("click",function(){
+      store={progress:{},custom:[],streak:{last:"",count:0},extraNew:{date:"",n:0},tv:null,stats:{totalPractice:0}};save();
+      view="home";render();
+    });
+  });
+}
+
+function render(){
+  setNav();
+  if(view==="home")renderHome();
+  else if(view==="words")renderWords();
+  else if(view==="add")renderAdd();
+}
+render();
+</script>
+<script src="config.js"></script>
+<script src="sync.js"></script>
+</body>
+</html>
