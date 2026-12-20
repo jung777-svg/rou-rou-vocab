@@ -428,8 +428,9 @@ function flushLineTvNotifications(){
 window.addEventListener("load",function(){
   try{
     var tv=store&&store.tv;
-    if(tv&&tv.date===todayStr()&&(tv.celebratedTier||0)>0){
-      queueLineTvNotify(tv.celebratedTier,(tv.words||[]).length);
+    if(tv&&tv.date===todayStr()){
+      var earned=Math.max(tv.celebratedTier||0,tvEarned((tv.words||[]).length));
+      if(earned>0)queueLineTvNotify(earned,(tv.words||[]).length);
     }
   }catch(e){}
   flushLineTvNotifications();
