@@ -16,7 +16,7 @@
 const ALLOWED_ORIGIN = "https://jung777-svg.github.io";
 const LINE_PUSH_URL = "https://api.line.me/v2/bot/message/push";
 const LINE_REPLY_URL = "https://api.line.me/v2/bot/message/reply";
-const TIER_MIN_WORDS: Record<number, number> = { 10: 5, 20: 10, 30: 15 };
+const TIER_MIN_WORDS: Record<number, number> = { 10: 5, 30: 10, 40: 15 };
 
 type JsonObject = Record<string, unknown>;
 

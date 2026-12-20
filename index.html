@@ -342,9 +342,9 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
 })();
 
 /* ---------- 電視時間獎勵 ----------
-   當天完成練習的不同單字累計：5 個 → 10 分鐘、10 個 → 20 分鐘、15 個 → 30 分鐘（最高 30 分鐘）。
+   當天完成練習的不同單字累計：5 個 → 10 分鐘、10 個 → 30 分鐘、15 個 → 40 分鐘（最高 40 分鐘）。
    同一個字同一天重複練不重複計；每日依日期重置。 */
-function tvEarned(count){return Math.min(30,Math.floor(count/5)*10);}
+function tvEarned(count){return count>=15?40:count>=10?30:count>=5?10:0;}
 
 /* ---------- LINE 通知媽媽：電視時間新門檻達成時即時推播 ----------
    celebratedTier 提升時呼叫；同日同 tier 前端先防重送（localStorage 記已通知），
@@ -375,7 +375,7 @@ function lineNotifyYesterday(today){
   return d.toISOString().slice(0,10);
 }
 function queueLineTvNotify(tierMinutes,wordsToday){
-  if([10,20,30].indexOf(tierMinutes)<0)return;
+  if([10,30,40].indexOf(tierMinutes)<0)return;
   var date=taipeiDateStr(),id=date+":"+tierMinutes;
   var notified=lineNotifyRead(LINE_NOTIFIED_KEY);
   if(notified[id])return;
@@ -481,9 +481,9 @@ function fmtClock(sec){
 }
 function tvNextText(count){
   if(count<5)return "再背 "+(5-count)+" 個單字，就獲得 10 分鐘電視時間！";
-  if(count<10)return "再背 "+(10-count)+" 個單字，電視時間變成 20 分鐘！";
-  if(count<15)return "再背 "+(15-count)+" 個單字，電視時間變成 30 分鐘！";
-  return "已達最高級：今天共獲得 30 分鐘電視時間！";
+  if(count<10)return "再背 "+(10-count)+" 個單字，電視時間變成 30 分鐘！";
+  if(count<15)return "再背 "+(15-count)+" 個單字，電視時間變成 40 分鐘！";
+  return "已達最高級：今天共獲得 40 分鐘電視時間！";
 }
 var tvAudio=null;
 function tvBeep(){
@@ -649,7 +649,7 @@ function renderHome(){
     +'<div class="tvhead"><h2>📺 電視時間獎勵</h2>'
     +'<span class="tvcount">今天已背 '+tvCount+' 個 · 已獲得 '+tvMin+' 分鐘</span></div>'
     +'<div class="tiers">'
-    +[[5,10],[10,20],[15,30]].map(function(tier){
+    +[[5,10],[10,30],[15,40]].map(function(tier){
         return '<div class="tier'+(tvCount>=tier[0]?" done":"")+'"><b>'+(tvCount>=tier[0]?"✓ ":"")+tier[0]+' 個單字</b>'+tier[1]+' 分鐘</div>';
       }).join("")
     +'</div>'
