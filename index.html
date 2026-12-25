@@ -179,7 +179,7 @@
 
 <script>
 "use strict";
-/* 柔柔目前的 59 個單字（家長主字庫同步） */
+/* 柔柔目前的 76 個單字（家長主字庫同步） */
 var BUILTIN = [
 ["condition","狀況；狀態","con-di-tion"],["defense","保護，防護","de-fense"],
 ["compose","作曲；創作","com-pose"],["distinct","顯著的，明顯的","dis-tinct"],
@@ -210,7 +210,16 @@ var BUILTIN = [
 ["contribute to","促成，有助於","con-trib-ute-to"],["contribute","貢獻，捐助","con-trib-ute"],
 ["form","形成","form"],["board","登機，登船","board"],
 ["parachute","降落傘","par-a-chute"],["college","學院","col-lege"],
-["smock","工作罩衣","smock"]
+["smock","工作罩衣","smock"],
+["the equator","赤道","the-e-qua-tor"],["poles","極地","poles"],
+["sleet","雨夾雪，凍雨","sleet"],["hail","冰雹","hail"],
+["air pressure","氣壓；壓力","air-pres-sure"],["mean","意思是；意味著","mean"],
+["area","地區","ar-e-a"],["air mass","氣團","air-mass"],
+["front","（氣象）鋒","front"],["speed","速度","speed"],
+["arrow","（指示方向的）箭號，箭頭","ar-row"],["measure","測量","meas-ure"],
+["patient","病人","pa-tient"],["reduce","減少；減小；降低","re-duce"],
+["lower","降低，使下降","low-er"],["treatment","治療，醫治","treat-ment"],
+["peaceful","和平的","peace-ful"]
 ];
 /* 考卷式例句：每句挖空一個現有單字，句子裡有上下文線索（___ 是空格） */
 var SENTENCES={
@@ -272,13 +281,30 @@ var SENTENCES={
 "board":"Passengers must show their tickets before they ___ the plane.",
 "parachute":"The skydiver opened his ___ so he could fall slowly and land safely.",
 "college":"After high school, my sister will go to ___ to study art.",
-"smock":"The artist wears a ___ over her clothes so paint does not make them dirty."
+"smock":"The artist wears a ___ over her clothes so paint does not make them dirty.",
+"the equator":"Taiwan is north of ___, the imaginary line around the middle of the Earth.",
+"poles":"It is very cold at the North and South ___, so few plants can grow there.",
+"sleet":"Small pieces of ice fell with the rain, so we knew it was ___.",
+"hail":"Big pieces of ice fell from the sky during the storm, and the ___ was as big as golf balls.",
+"air pressure":"Even strong submarines cannot go too deep because the water ___ can crush them.",
+"mean":"What does this sign on the weather map ___? I want to know if rain is coming.",
+"area":"Tornadoes are common in this ___, so people watch the sky carefully in spring.",
+"air mass":"When a warm ___ moves in, the weather may become hotter and more humid.",
+"front":"A cold ___ is coming, so the temperature will drop tonight.",
+"speed":"The police can measure the ___ of a car on the highway.",
+"arrow":"Follow the big ___ on the map and you will find the restroom.",
+"measure":"The doctor will ___ the boy's height to see if he is taller than before.",
+"patient":"The ___ called the doctor's office to make an appointment because he felt sick.",
+"reduce":"The teacher asked us to ___ the time we spend playing video games.",
+"lower":"Please ___ your voice in the library so other people can read quietly.",
+"treatment":"After the doctor's ___, the boy slowly became better and could go home.",
+"peaceful":"In the early morning, the park was very ___ and people enjoyed walking quietly."
 };
 /* 詞性分組：三選一的干擾選項用同詞性的字，跟考卷 A-2 一樣 */
 var POS={
-verb:["compose","found","detect","register","confuse","improvise","transform","manage","melt","float","board","form","contribute","contribute to","depend on"],
-adj:["distinct","tragic","influential","harsh","approved","rare"],
-noun:["condition","defense","surroundings","contribution","camouflage","rights","sibling","texture","advertisement","career","melody","lyrics","therapy","therapist","rhythm","violence","pioneer","arrivals","technique","blizzard","signal","departures","effect","thunder","lightning","direction","horizon","heatwave","cellar","basement","boarding pass","depth","continent","experience","angle","parachute","college","smock"]
+verb:["mean","measure","reduce","lower","compose","found","detect","register","confuse","improvise","transform","manage","melt","float","board","form","contribute","contribute to","depend on"],
+adj:["peaceful","distinct","tragic","influential","harsh","approved","rare"],
+noun:["condition","defense","surroundings","contribution","camouflage","rights","sibling","texture","advertisement","career","melody","lyrics","therapy","therapist","rhythm","violence","pioneer","arrivals","technique","blizzard","signal","departures","effect","thunder","lightning","direction","horizon","heatwave","cellar","basement","boarding pass","depth","continent","experience","angle","parachute","college","smock","the equator","poles","sleet","hail","air pressure","area","air mass","front","speed","arrow","patient","treatment"]
 };
 /* 意思太接近、放進同一句都通的字，不互相當干擾選項 */
 var TOO_SIMILAR={"cellar":["basement"],"basement":["cellar"],"found":["form"],"form":["found"]};
