@@ -221,84 +221,84 @@ var BUILTIN = [
 ["lower","降低，使下降","low-er"],["treatment","治療，醫治","treat-ment"],
 ["peaceful","和平的","peace-ful"]
 ];
-/* 考卷式例句：每句挖空一個現有單字，句子裡有上下文線索（___ 是空格） */
+/* 考卷式例句：每字 3 句輪替（第一句為原句），每句挖空一個現有單字，句子裡有上下文線索（___ 是空格） */
 var SENTENCES={
-"condition":"The doctor checked the sick dog and said its ___ was getting better, so it could go home soon.",
-"defense":"The castle walls were built for ___, so enemies could not get inside easily.",
-"compose":"She loves music, so she wants to ___ a song for the school show.",
-"distinct":"The two birds look similar, but one has a ___ red spot on its wing, so we can tell them apart.",
-"found":"Long ago, a teacher decided to ___ a school in the small village so children could learn.",
-"detect":"Dogs can ___ smells that people cannot notice, so they help find lost things.",
-"surroundings":"When the rabbit moved to a new forest, it looked around carefully to learn about its new ___.",
-"register":"Before the race, you must ___ your name at the desk so the teachers know you are joining.",
-"contribution":"Her ___ to the class project was a beautiful poster that helped everyone understand the topic.",
-"tragic":"It was a ___ story because the hero lost his home in the fire and had to start again.",
-"confuse":"The two similar words may ___ students, so the teacher wrote examples on the board.",
-"camouflage":"The frog uses ___ to hide in the leaves, so hungry birds cannot see it.",
-"rights":"Every child has ___ to learn and play safely, and adults must protect them.",
-"influential":"She is an ___ leader because many people listen to her ideas and follow her example.",
-"sibling":"My older ___ helps me with homework, and we play together after dinner.",
-"harsh":"The desert is a ___ place because it is very hot in the day and has almost no water.",
-"texture":"I like the soft ___ of this blanket because it feels smooth against my skin.",
-"advertisement":"We saw an ___ for the new toy on TV, and it made many children want to buy it.",
-"career":"He wants a ___ as a doctor because he hopes to help sick people when he grows up.",
-"melody":"The ___ of the song is easy to remember, so we kept humming it all day.",
-"lyrics":"I know the ___ of this song by heart, so I can sing every word without looking.",
-"improvise":"During the play, the actor forgot his lines, so he had to ___ and make up words to keep the story going.",
-"therapy":"After hurting his leg, he went to ___ every week to practice walking again.",
-"therapist":"The ___ helped the boy practice speaking clearly after his accident.",
-"approved":"Only ___ books can be put in the classroom library because the teacher checked them first.",
-"rhythm":"Clap your hands to the ___ of the music and try to stay on the beat.",
-"transform":"A caterpillar can ___ into a butterfly after resting in its cocoon.",
-"violence":"The school says no to ___ because students should solve problems with words, not fighting.",
-"pioneer":"She was a ___ in space travel because she was one of the first people to try something new and difficult.",
-"manage":"Our class leader helps ___ the team by giving everyone a job to do.",
-"arrivals":"At the airport, we waited in the ___ area to welcome Grandma after her flight landed.",
-"technique":"The artist uses a special ___ with small dots to make the picture look bright.",
-"blizzard":"The ___ covered the roads with deep snow, so school was closed for two days.",
-"signal":"The ship sent a ___ with flashing lights to ask for help at sea.",
-"depend on":"Whether we can have a picnic will ___ the weather, so we must check the sky first.",
-"departures":"At the airport, travelers go to the ___ area before they fly to another city.",
-"effect":"Drinking water has a good ___ on your body because it helps you stay healthy.",
-"thunder":"We heard loud ___ after the flash in the sky, so we ran inside before the rain.",
-"lightning":"A bright flash of ___ lit up the dark sky during the storm.",
-"rare":"Seeing snow in this warm city is very ___ because it almost never happens here.",
-"direction":"We walked in the wrong ___ at first, so we had to turn around and go the other way.",
-"melt":"Put the ice in the sun and it will ___ into water.",
-"horizon":"At sunset, the sun slowly goes down below the ___ where the sky meets the sea.",
-"heatwave":"During the ___, it was so hot for many days that people stayed inside and drank lots of water.",
-"cellar":"Grandpa keeps potatoes in the cool ___ under the house so they stay fresh all winter.",
-"basement":"Our washing machine is in the ___, the room under the first floor of our house.",
-"float":"A leaf can ___ on the water because it is very light.",
-"boarding pass":"Show your ___ at the gate so the worker knows your seat on the plane.",
-"depth":"We measured the ___ of the pool to make sure the water was not too deep for children.",
-"continent":"Australia is both a country and a ___, a very large piece of land surrounded by water.",
-"experience":"Traveling alone was a new ___ for her, and she learned many things from it.",
-"angle":"The roof makes a sharp ___ where its two sides meet at the top.",
-"contribute to":"Planting trees can ___ cleaner air because trees take in dirty air.",
-"contribute":"Everyone can ___ some money to help build a new library for the village.",
-"form":"Dark clouds began to ___ in the sky, so we knew rain was coming.",
-"board":"Passengers must show their tickets before they ___ the plane.",
-"parachute":"The skydiver opened his ___ so he could fall slowly and land safely.",
-"college":"After high school, my sister will go to ___ to study art.",
-"smock":"The artist wears a ___ over her clothes so paint does not make them dirty.",
-"the equator":"Taiwan is north of ___, the imaginary line around the middle of the Earth.",
-"poles":"It is very cold at the North and South ___, so few plants can grow there.",
-"sleet":"Small pieces of ice fell with the rain, so we knew it was ___.",
-"hail":"Big pieces of ice fell from the sky during the storm, and the ___ was as big as golf balls.",
-"air pressure":"Even strong submarines cannot go too deep because the water ___ can crush them.",
-"mean":"What does this sign on the weather map ___? I want to know if rain is coming.",
-"area":"Tornadoes are common in this ___, so people watch the sky carefully in spring.",
-"air mass":"When a warm ___ moves in, the weather may become hotter and more humid.",
-"front":"A cold ___ is coming, so the temperature will drop tonight.",
-"speed":"The police can measure the ___ of a car on the highway.",
-"arrow":"Follow the big ___ on the map and you will find the restroom.",
-"measure":"The doctor will ___ the boy's height to see if he is taller than before.",
-"patient":"The ___ called the doctor's office to make an appointment because he felt sick.",
-"reduce":"The teacher asked us to ___ the time we spend playing video games.",
-"lower":"Please ___ your voice in the library so other people can read quietly.",
-"treatment":"After the doctor's ___, the boy slowly became better and could go home.",
-"peaceful":"In the early morning, the park was very ___ and people enjoyed walking quietly."
+"condition":["The doctor checked the sick dog and said its ___ was getting better, so it could go home soon.", "The road is in bad ___ after the heavy rain, so cars must drive slowly.", "The old bike is still in good ___ because Dad fixes it every month."],
+"defense":["The castle walls were built for ___, so enemies could not get inside easily.", "The goalkeeper is the team's last ___; he tries to stop the ball from entering the goal.", "A turtle's hard shell is its ___ against hungry animals."],
+"compose":["She loves music, so she wants to ___ a song for the school show.", "For her music homework, Mia will ___ a short tune on the piano.", "The singer sat by the window to ___ a new song about spring."],
+"distinct":["The two birds look similar, but one has a ___ red spot on its wing, so we can tell them apart.", "There is a ___ smell of oranges in the kitchen, so I know Mom is cutting fruit.", "The twins wear ___ colors, one red and one blue, so we can tell them apart."],
+"found":["Long ago, a teacher decided to ___ a school in the small village so children could learn.", "The king decided to ___ a new city near the river many years ago.", "She hopes to ___ a dance school for children in her town one day."],
+"detect":["Dogs can ___ smells that people cannot notice, so they help find lost things.", "The smoke alarm can ___ smoke and make a loud sound to warn us.", "With a thermometer, we can ___ if a child has a fever."],
+"surroundings":["When the rabbit moved to a new forest, it looked around carefully to learn about its new ___.", "The baby looked at her new ___ and smiled at the colorful toys around her.", "Clean ___ help us feel happy, so we should not throw trash on the ground."],
+"register":["Before the race, you must ___ your name at the desk so the teachers know you are joining.", "Please ___ for the swimming class before Friday so your name is on the list.", "Visitors must ___ at the front desk when they enter the school."],
+"contribution":["Her ___ to the class project was a beautiful poster that helped everyone understand the topic.", "His small ___ of ten dollars helped buy books for the library.", "Every student's ___ made the science fair better, from posters to models."],
+"tragic":["It was a ___ story because the hero lost his home in the fire and had to start again.", "The ___ accident made everyone sad because many people were hurt.", "It is ___ that the old tree fell and broke the house roof."],
+"confuse":["The two similar words may ___ students, so the teacher wrote examples on the board.", "Don't ___ the two keys; the gold one opens the front door.", "Too many signs can ___ drivers, so they may take the wrong road."],
+"camouflage":["The frog uses ___ to hide in the leaves, so hungry birds cannot see it.", "Some insects use ___ to look like sticks, so birds do not eat them.", "The soldier wore green ___ so enemies could not see him in the forest."],
+"rights":["Every child has ___ to learn and play safely, and adults must protect them.", "Workers have ___ to rest and be safe at work.", "We must respect other people's ___ and not take their things."],
+"influential":["She is an ___ leader because many people listen to her ideas and follow her example.", "The ___ teacher changed many students' lives with her kind words.", "This book is so ___ that many people changed the way they think after reading it."],
+"sibling":["My older ___ helps me with homework, and we play together after dinner.", "I have one ___; my little brother is seven years old.", "If you have a ___, you can play and share toys at home."],
+"harsh":["The desert is a ___ place because it is very hot in the day and has almost no water.", "The ___ winter wind hurt my face, so I wore a scarf.", "His ___ words made her cry because they were not kind."],
+"texture":["I like the soft ___ of this blanket because it feels smooth against my skin.", "This towel has a rough ___; it does not feel soft at all.", "Run your hand over the wood and feel its smooth ___."],
+"advertisement":["We saw an ___ for the new toy on TV, and it made many children want to buy it.", "The ___ on the bus shows a new drink with big, bright letters.", "Mom saw an ___ for shoes in the newspaper and went to the store."],
+"career":["He wants a ___ as a doctor because he hopes to help sick people when he grows up.", "After college, she started her ___ as a nurse in a big hospital.", "Choosing a ___ is important because you will do the job for many years."],
+"melody":["The ___ of the song is easy to remember, so we kept humming it all day.", "Hum the ___ first, and then we will add the words to the song.", "A sweet ___ came from the piano, and everyone stopped to listen."],
+"lyrics":["I know the ___ of this song by heart, so I can sing every word without looking.", "The ___ are printed in the book so we can follow the song.", "He forgot the ___ on stage, so he hummed until he remembered the words."],
+"improvise":["During the play, the actor forgot his lines, so he had to ___ and make up words to keep the story going.", "We had no spoon, so we had to ___ and eat soup with a cup.", "The band will ___ tonight and play music they make up on the spot."],
+"therapy":["After hurting his leg, he went to ___ every week to practice walking again.", "Speech ___ helped the girl say sounds more clearly.", "After the operation, he needed ___ to make his arm strong again."],
+"therapist":["The ___ helped the boy practice speaking clearly after his accident.", "The physical ___ showed Grandma exercises to help her knee.", "A good ___ listens carefully and helps people feel better."],
+"approved":["Only ___ books can be put in the classroom library because the teacher checked them first.", "You may only swim in the ___ area where a lifeguard is watching.", "This is an ___ helmet; it passed the safety test."],
+"rhythm":["Clap your hands to the ___ of the music and try to stay on the beat.", "The drummer keeps the ___ so the band can play together.", "Dance to the ___ and move your feet on every beat."],
+"transform":["A caterpillar can ___ into a butterfly after resting in its cocoon.", "We can ___ this empty box into a toy house with paint and paper.", "Hard work can ___ a shy student into a confident speaker."],
+"violence":["The school says no to ___ because students should solve problems with words, not fighting.", "There is too much ___ in that movie, with people hitting each other.", "We must stop ___ at school and tell a teacher if someone is hurt."],
+"pioneer":["She was a ___ in space travel because she was one of the first people to try something new and difficult.", "The ___ built the first farm in this empty land long ago.", "As a ___, she opened the first school for girls in her country."],
+"manage":["Our class leader helps ___ the team by giving everyone a job to do.", "Can you ___ the shop while I go to lunch?", "It is hard to ___ a big class if the students are noisy."],
+"arrivals":["At the airport, we waited in the ___ area to welcome Grandma after her flight landed.", "The ___ board shows that Grandma's flight has landed.", "We went to ___ to pick up Uncle Tom at the airport."],
+"technique":["The artist uses a special ___ with small dots to make the picture look bright.", "Use this ___ to remember words: say them, write them, then use them.", "The swimmer learned a new ___ to move faster in the water."],
+"blizzard":["The ___ covered the roads with deep snow, so school was closed for two days.", "During the ___, snow blew so hard that we could not see the road.", "The ___ lasted all night and covered our car with snow."],
+"signal":["The ship sent a ___ with flashing lights to ask for help at sea.", "When the traffic light is green, it is a ___ to go.", "Wave your hand as a ___ if you need help."],
+"depend on":["Whether we can have a picnic will ___ the weather, so we must check the sky first.", "Young babies ___ their parents for food and care.", "Our trip will ___ the weather; if it rains, we will stay home."],
+"departures":["At the airport, travelers go to the ___ area before they fly to another city.", "Check the ___ board to see what time our flight leaves.", "Passengers for Tokyo should go to ___ now because the plane leaves soon."],
+"effect":["Drinking water has a good ___ on your body because it helps you stay healthy.", "The medicine had a quick ___ and my headache went away.", "Loud noise can have a bad ___ on your ears."],
+"thunder":["We heard loud ___ after the flash in the sky, so we ran inside before the rain.", "The dog hides under the bed when it hears ___.", "A loud crash of ___ woke me up in the middle of the night."],
+"lightning":["A bright flash of ___ lit up the dark sky during the storm.", "Never swim when there is ___ because it can strike the water.", "The ___ flashed and then we heard a loud boom."],
+"rare":["Seeing snow in this warm city is very ___ because it almost never happens here.", "This ___ coin is hard to find, so collectors pay a lot for it.", "It is ___ to see a rainbow at night."],
+"direction":["We walked in the wrong ___ at first, so we had to turn around and go the other way.", "Point in the ___ of your house so I know where to walk.", "The wind changed ___ and blew the leaves the other way."],
+"melt":["Put the ice in the sun and it will ___ into water.", "Butter will ___ in a hot pan.", "Snowmen ___ when the spring sun shines."],
+"horizon":["At sunset, the sun slowly goes down below the ___ where the sky meets the sea.", "We watched the ship get smaller until it disappeared over the ___.", "Mountains far away stood along the ___."],
+"heatwave":["During the ___, it was so hot for many days that people stayed inside and drank lots of water.", "Farmers worry during a ___ because their plants need more water.", "The ___ made the city so hot that schools closed early."],
+"cellar":["Grandpa keeps potatoes in the cool ___ under the house so they stay fresh all winter.", "We store wine and jam in the dark ___ below the house.", "During the storm, the family hid in the ___ under the house."],
+"basement":["Our washing machine is in the ___, the room under the first floor of our house.", "Dad's workshop is in the ___ below our living room.", "The ___ flooded after the heavy rain, so we moved the boxes upstairs."],
+"float":["A leaf can ___ on the water because it is very light.", "Wood can ___ because it is lighter than water.", "The balloon will ___ up into the sky if you let go."],
+"boarding pass":["Show your ___ at the gate so the worker knows your seat on the plane.", "I lost my ___, so I cannot get on the plane until I get a new one.", "Your ___ shows your name, flight, and seat number."],
+"depth":["We measured the ___ of the pool to make sure the water was not too deep for children.", "The ___ of the lake is ten meters in the middle.", "Fish that live at a great ___ never see sunlight."],
+"continent":["Australia is both a country and a ___, a very large piece of land surrounded by water.", "Africa is a huge ___ with many countries.", "Penguins live on the cold ___ of Antarctica."],
+"experience":["Traveling alone was a new ___ for her, and she learned many things from it.", "Working at the zoo was a fun ___ for the students.", "She has lots of ___ teaching children, so she knows how to help them."],
+"angle":["The roof makes a sharp ___ where its two sides meet at the top.", "A square corner makes a right ___ of ninety degrees.", "Hold the book at an ___ so the light shines on the page."],
+"contribute to":["Planting trees can ___ cleaner air because trees take in dirty air.", "Reading every day can ___ better grades.", "Smoking can ___ serious health problems."],
+"contribute":["Everyone can ___ some money to help build a new library for the village.", "Please ___ old clothes to help families in need.", "Each group will ___ one idea for the class party."],
+"form":["Dark clouds began to ___ in the sky, so we knew rain was coming.", "Ice begins to ___ on the lake when it gets very cold.", "The children ___ a line before entering the classroom."],
+"board":["Passengers must show their tickets before they ___ the plane.", "We will ___ the train at nine o'clock.", "Hurry up! It is time to ___ the bus."],
+"parachute":["The skydiver opened his ___ so he could fall slowly and land safely.", "The pilot jumped out and his ___ opened above him.", "A ___ slows your fall so you land safely."],
+"college":["After high school, my sister will go to ___ to study art.", "My brother studies science at ___.", "She wants to go to ___ to become a teacher."],
+"smock":["The artist wears a ___ over her clothes so paint does not make them dirty.", "Wear a ___ when you paint so your shirt stays clean.", "The cook's white ___ was covered with flour."],
+"the equator":["Taiwan is north of ___, the imaginary line around the middle of the Earth.", "Countries near ___ are hot all year round.", "The sun is very strong at ___ in the middle of the Earth."],
+"poles":["It is very cold at the North and South ___, so few plants can grow there.", "Polar bears live near one of the ___ where there is lots of ice.", "The Earth turns around an imaginary line through its ___."],
+"sleet":["Small pieces of ice fell with the rain, so we knew it was ___.", "The ___ made the sidewalk icy and slippery.", "Rain and ice fell together as ___ this morning."],
+"hail":["Big pieces of ice fell from the sky during the storm, and the ___ was as big as golf balls.", "The ___ broke some windows because the ice balls were so big.", "We ran inside when ___ started falling from the dark clouds."],
+"air pressure":["Even strong submarines cannot go too deep because the water ___ can crush them.", "A barometer measures ___ to help predict the weather.", "Your ears may pop when ___ changes on a plane."],
+"mean":["What does this sign on the weather map ___? I want to know if rain is coming.", "I don't understand. What do you ___?", "Dark clouds ___ rain is coming soon."],
+"area":["Tornadoes are common in this ___, so people watch the sky carefully in spring.", "This ___ of the park is for small children to play.", "We live in a quiet ___ with many trees."],
+"air mass":["When a warm ___ moves in, the weather may become hotter and more humid.", "A cold ___ from the north will bring snow tomorrow.", "When a dry ___ arrives, the sky often becomes clear."],
+"front":["A cold ___ is coming, so the temperature will drop tonight.", "A warm ___ will bring warmer weather this weekend.", "The weather map shows a ___ moving toward our city."],
+"speed":["The police can measure the ___ of a car on the highway.", "Slow down! You are driving at a high ___.", "The ___ of light is faster than anything else."],
+"arrow":["Follow the big ___ on the map and you will find the restroom.", "The red ___ points to the exit.", "Draw an ___ from the word to the correct picture."],
+"measure":["The doctor will ___ the boy's height to see if he is taller than before.", "Use a ruler to ___ the length of your desk.", "Mom will ___ the flour before making bread."],
+"patient":["The ___ called the doctor's office to make an appointment because he felt sick.", "The doctor is talking to a ___ in the next room.", "Every ___ must wait for their name to be called at the clinic."],
+"reduce":["The teacher asked us to ___ the time we spend playing video games.", "Turn off the lights to ___ the use of electricity.", "Eating less sugar can ___ your chance of getting sick."],
+"lower":["Please ___ your voice in the library so other people can read quietly.", "___ the window so fresh air can come in.", "Please ___ the music; it is too loud."],
+"treatment":["After the doctor's ___, the boy slowly became better and could go home.", "The new ___ helped many sick people get well.", "She is getting ___ for her bad tooth at the dentist."],
+"peaceful":["In the early morning, the park was very ___ and people enjoyed walking quietly.", "The village is ___ at night, with no loud noises.", "I feel ___ when I sit by the lake and watch the water."]
 };
 /* 詞性分組：三選一的干擾選項用同詞性的字，跟考卷 A-2 一樣 */
 var POS={
@@ -308,10 +308,41 @@ noun:["condition","defense","surroundings","contribution","camouflage","rights",
 };
 /* 意思太接近、放進同一句都通的字，不互相當干擾選項 */
 var TOO_SIMILAR={"cellar":["basement"],"basement":["cellar"],"found":["form"],"form":["found"]};
-function sentenceOf(w){return SENTENCES[w.en.toLowerCase()]||"";}
-function fullSentence(w){return sentenceOf(w).replace("___",w.en);}
-function sentenceHtml(w,filled){
-  return esc(sentenceOf(w)).replace("___",filled
+/* 例句輪替：每次出現隨機選一句，且不與同一個字上次用過的那句重複。
+   上次用哪句只存在這台裝置的 localStorage（獨立 key），不進 store，
+   所以不會影響 Supabase 同步的進度結構。 */
+var SENT_LAST_KEY="rou-rou-sentence-last-v1";
+function sentencesOf(w){
+  var v=SENTENCES[w.en.toLowerCase()];
+  if(!v)return[];
+  return Array.isArray(v)?v:[v];
+}
+function pickSentence(w){
+  var arr=sentencesOf(w);
+  if(!arr.length)return"";
+  var key=w.en.toLowerCase(),last=null,map={};
+  try{map=JSON.parse(localStorage.getItem(SENT_LAST_KEY))||{};}catch(e){map={};}
+  if(map&&typeof map==="object"&&typeof map[key]==="number")last=map[key];
+  var choices=arr.map(function(_,i){return i;}).filter(function(i){return i!==last;});
+  if(!choices.length)choices=[0];
+  var idx=choices[Math.floor(Math.random()*choices.length)];
+  try{
+    if(!map||typeof map!=="object")map={};
+    map[key]=idx;
+    localStorage.setItem(SENT_LAST_KEY,JSON.stringify(map));
+  }catch(e){}
+  return arr[idx];
+}
+/* sentence 參數是這次出現已選好的那句；沒給時只回第一句供「有沒有例句」判斷，
+   不在這裡隨機選，避免同一題重畫或看答案時句子跳掉。 */
+function sentenceOf(w,sentence){
+  if(typeof sentence==="string")return sentence;
+  var arr=sentencesOf(w);
+  return arr.length?arr[0]:"";
+}
+function fullSentence(w,sentence){return sentenceOf(w,sentence).replace("___",w.en);}
+function sentenceHtml(w,filled,sentence){
+  return esc(sentenceOf(w,sentence)).replace("___",filled
     ?'<mark>'+esc(w.en)+'</mark>'
     :'<span class="blank" id="blank">＿＿＿＿</span>');
 }
@@ -715,7 +746,8 @@ function renderHome(){
     +'<p class="note">新單字從還沒學的清單接續：學到哪就接著學下一個，不會跳組、也不會重學。學過的字會在 1、3、7、14、30 天後回來複習。練習像考卷一樣：從字框選字填進句子，或三選一選最適合的字，要看句子裡的線索，不能只背中文意思。</p></section>'
     +'<section class="card"><h2>每個字這樣學</h2><div class="steps">'
     +'<div><b>看</b>看拼法</div><div><b>聽</b>聽音跟讀</div><div><b>拆</b>拆音節拼讀</div><div><b>填</b>句子填空</div></div>'
-    +'<p class="note">新單字照片傳給爸爸媽媽加入主字庫後，這個連結版就會更新喔。</p></section>';
+    +'<p class="note">新單字照片傳給爸爸媽媽加入主字庫後，這個連結版就會更新喔。</p></section>'
+    +'<p class="note" style="text-align:center">例句輪替版 2026-12-26 · 每個單字 3 句例句輪流出</p>';
   var tvBtn=document.getElementById("tvTimerBtn");
   if(tvBtn)tvBtn.addEventListener("click",tvToggleTimer);
   updateTimerUI();
@@ -738,14 +770,16 @@ var S=null;
 function startSession(dueWords,newWords,free){
   if(!dueWords.length&&!newWords.length)return;
   S={free:!!free,learnQueue:newWords.slice(),learnIdx:0,quiz:[],qIdx:0,
-     results:{},stars:0,answered:0,totalWords:dueWords.length+newWords.length,done:0,covered:false};
+     results:{},stars:0,answered:0,totalWords:dueWords.length+newWords.length,done:0,covered:false,
+     learnSentences:newWords.map(function(w){return pickSentence(w);})};
   var order=shuffle(dueWords.concat(newWords));
   /* 以考卷題型為主：A-1 字框選字、A-2 三選一，穿插聽音與拼寫 */
   var types=["cloze","best","listen","cloze","spell"];
   order.forEach(function(w,i){
     var type=types[i%types.length];
     if((type==="cloze"||type==="best")&&!sentenceOf(w))type="meaning";
-    S.quiz.push({word:w,type:type,tries:0});
+    S.quiz.push({word:w,type:type,tries:0,
+      sentence:(type==="cloze"||type==="best")?pickSentence(w):""});
     S.results[w.en.toLowerCase()]={word:w,firstTry:null,isNew:newWords.indexOf(w)>=0};
   });
   view="practice";setNav();renderPractice();
@@ -764,14 +798,15 @@ function pbar(){return '<div class="pbar"><i style="width:'+sessionProgress()+'%
 
 function renderLearn(w){
   var syls=w.syl.split("-");
+  var sent=(S&&S.learnSentences)?(S.learnSentences[S.learnIdx]||""):"";
   app.innerHTML=pbar()
     +'<section class="card learn"><span class="tag">新單字 '+(S.learnIdx+1)+' / '+S.learnQueue.length+' · 看、聽、拆、讀句子</span>'
     +'<div class="bigword" id="lw">'+esc(w.en)+'</div>'
     +'<div class="meaning">'+esc(w.zh)+'</div>'
-    +(sentenceOf(w)?'<div class="sentence" id="sentBox">'+sentenceHtml(w,true)+'</div>':"")
+    +(sent?'<div class="sentence" id="sentBox">'+sentenceHtml(w,true,sent)+'</div>':"")
     +'<div class="syl">'+syls.map(function(s,i){return '<button data-syl="'+i+'">'+esc(s)+'</button>';}).join("")+'</div>'
     +'<div class="row"><button class="btn teal" id="hearBtn">🔊 聽單字</button>'
-    +(sentenceOf(w)?'<button class="btn ghost" id="hearSentBtn">🔊 聽句子</button>':"")
+    +(sent?'<button class="btn ghost" id="hearSentBtn">🔊 聽句子</button>':"")
     +'<button class="btn ghost" id="slowBtn">慢速唸</button></div>'
     +'<p class="prompt" style="margin-top:10px;font-size:16px">點音節拼讀，再大聲讀一次句子</p>'
     +'<div id="coverZone" style="margin-top:12px">'
@@ -779,7 +814,7 @@ function renderLearn(w){
     +'<div style="height:10px"></div><button class="btn" id="nextBtn">我會唸了，下一個 →</button></section>';
   speak(w.en);
   var hsb=document.getElementById("hearSentBtn");
-  if(hsb)hsb.addEventListener("click",function(){speak(fullSentence(w));});
+  if(hsb)hsb.addEventListener("click",function(){speak(fullSentence(w,sent));});
   document.getElementById("hearBtn").addEventListener("click",function(){speak(w.en);});
   document.getElementById("slowBtn").addEventListener("click",function(){speak(w.en,true);});
   app.querySelectorAll("[data-syl]").forEach(function(b){
@@ -788,7 +823,7 @@ function renderLearn(w){
   document.getElementById("coverBtn").addEventListener("click",function(){
     document.getElementById("lw").textContent="？？？";
     var sb2=document.getElementById("sentBox");
-    if(sb2)sb2.innerHTML=sentenceHtml(w,false);
+    if(sb2)sb2.innerHTML=sentenceHtml(w,false,sent);
     document.getElementById("coverZone").innerHTML=
       '<p class="prompt">蓋住了！聽聲音，把單字拼出來（'+esc(w.zh)+'）</p>'
       +'<div style="height:10px"></div><input type="text" id="spellIn" autocomplete="off" autocapitalize="none" placeholder="在這裡打英文">'
@@ -808,7 +843,7 @@ function renderLearn(w){
         document.getElementById("lw").textContent=w.en;
       }
       var sb3=document.getElementById("sentBox");
-      if(sb3)sb3.innerHTML=sentenceHtml(w,true);
+      if(sb3)sb3.innerHTML=sentenceHtml(w,true,sent);
     }
     document.getElementById("checkBtn").addEventListener("click",check);
     inp.addEventListener("keydown",function(e){if(e.key==="Enter")check();});
@@ -884,19 +919,21 @@ function answerQuiz(q,correct,fbEl,correctText){
   if(r.firstTry===null){r.firstTry=correct;commitResult(r,correct);}
   var isSentence=(q.type==="cloze"||q.type==="best");
   var detail=isSentence
-    ?'<span class="sentfb">'+esc(fullSentence(q.word))+'<br>'+esc(q.word.en)+' = '+esc(q.word.zh)+'</span>':"";
+    ?'<span class="sentfb">'+esc(fullSentence(q.word,q.sentence))+'<br>'+esc(q.word.en)+' = '+esc(q.word.zh)+'</span>':"";
   if(correct){
     S.stars+= q.tries===1?2:1;
     fbEl.innerHTML="答對了！★ "+esc(q.word.en)+" = "+esc(q.word.zh)+detail;fbEl.className="feedback good";
-    speak(isSentence?fullSentence(q.word):q.word.en);
+    speak(isSentence?fullSentence(q.word,q.sentence):q.word.en);
     setTimeout(function(){S.qIdx++;renderPractice();window.scrollTo(0,0);},isSentence?2600:1300);
   }else{
     fbEl.innerHTML="還差一點，正確答案是 "+esc(correctText)+"，等一下會再考你一次"+detail;fbEl.className="feedback bad";
-    speak(isSentence?fullSentence(q.word):q.word.en);
+    speak(isSentence?fullSentence(q.word,q.sentence):q.word.en);
     /* 過幾題再出現，換一種題型 */
     var types=["cloze","best","listen","spell","meaning"].filter(function(t){
       return t!==q.type&&((t!=="cloze"&&t!=="best")||sentenceOf(q.word));});
-    var again={word:q.word,type:types[Math.floor(Math.random()*types.length)],tries:q.tries};
+    var againType=types[Math.floor(Math.random()*types.length)];
+    var again={word:q.word,type:againType,tries:q.tries,
+      sentence:(againType==="cloze"||againType==="best")?pickSentence(q.word):""};
     var pos=Math.min(S.quiz.length,S.qIdx+3);
     setTimeout(function(){S.quiz.splice(pos,0,again);S.qIdx++;renderPractice();window.scrollTo(0,0);},isSentence?3400:1900);
   }
@@ -909,14 +946,14 @@ function renderQuiz(q){
     body='<span class="tag">考卷練習 A-1 · 字框選字</span>'
       +'<p class="prompt">Complete the sentence with a word from the box.</p>'
       +'<div class="wordbank">'+bank.map(function(o){return '<button class="opt" data-v="'+esc(o)+'">'+esc(o)+'</button>';}).join("")+'</div>'
-      +'<div class="sentence">'+sentenceHtml(w,false)+'</div>'
+      +'<div class="sentence">'+sentenceHtml(w,false,q.sentence)+'</div>'
       +'<p class="prompt">看句子裡的線索，選最適合的字填進空格</p>';
   }else if(q.type==="best"){
     /* 考卷 A-2：三選一，選最適合放進句子的字 */
     var optsB=shuffle([w.en].concat(sentenceDistractors(w,2)));
     body='<span class="tag">考卷練習 A-2 · 三選一</span>'
       +'<p class="prompt">Choose the best answer to complete the sentence.</p>'
-      +'<div class="sentence">'+sentenceHtml(w,false)+'</div>'
+      +'<div class="sentence">'+sentenceHtml(w,false,q.sentence)+'</div>'
       +'<div class="opts">'+optsB.map(function(o,i){
           return '<button class="opt best" data-v="'+esc(o)+'"><span class="letter">('+ "abc"[i] +')</span>'+esc(o)+'</button>';
         }).join("")+'</div>';
